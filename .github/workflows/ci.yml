@@ -6,12 +6,15 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
 
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +37,9 @@ jobs:
 
       - name: Check import order with isort
         run: isort --check-only src/ tests/
+
+      - name: Security scan with bandit
+        run: bandit -r src/ -c pyproject.toml || true
 
       - name: Run tests with coverage
         env:
