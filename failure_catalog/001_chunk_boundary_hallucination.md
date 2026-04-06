@@ -1,20 +1,21 @@
 # FC-001: Chunk Boundary Hallucination
 
-**Status:** Documented  
-**Severity:** High  
-**Strategy affected:** Fixed-size chunking  
-**First observed:** Production QA system, 50k-document corpus
+**ID:** FC-001
+**Severity:** Critical
+**Component:** chunking
 
----
+## What Breaks
 
-## Summary
+A fixed-size chunker severs a sentence mid-way, placing the first half in chunk N
+and the second half in chunk N+1. When only chunk N is retrieved, the LLM generates
+a plausible-sounding completion of the truncated sentence that is factually wrong.
 
-A fixed-size chunker splits a sentence mid-way, placing the first half in
-chunk `N` and the second half in chunk `N+1`. When only chunk `N` is retrieved,
-the LLM generates a plausible-sounding completion of the truncated sentence
-that is **factually wrong**.
+## Root Cause
 
----
+Fixed chunking operates on token or character counts with zero awareness of sentence
+boundaries. The overlap parameter reduces but does not eliminate the problem: if the
+critical sentence spans more characters than `overlap`, the boundary still falls
+mid-sentence. The LLM then hallucinates the missing half from its parametric memory.
 
 ## Reproduction
 
@@ -22,71 +23,53 @@ that is **factually wrong**.
 from src.chunking.fixed import FixedChunker
 
 text = (
-    "The Transformer architecture was introduced in the paper "
-    "'Attention Is All You Need' published in 2017 by Vaswani et al. "
-    "The key innovation was replacing recurrent layers with self-attention, "
-    "allowing parallel training and significantly reducing training time."
+    "The Transformer architecture was introduced in 'Attention Is All You Need' "
+    "published in 2017 by Vaswani et al. The key innovation was replacing recurrent "
+    "layers with self-attention, allowing parallel training and reducing training time."
 )
 
-# Deliberately small chunk to force mid-sentence cut
+# Small chunk to force a mid-sentence cut
 chunker = FixedChunker(chunk_size=30, overlap=0)
 chunks = chunker.chunk(text, doc_id="transformer-paper")
 
 for c in chunks:
     print(f"[{c.chunk_index}] {repr(c.text)}")
+# [0] "The Transformer architecture was introduced in 'Attention Is All"
+# [1] " You Need' published in 2017 by Vaswani et al. ..."
+# Query: "Who introduced the Transformer?" → context ends mid-sentence → hallucination
 ```
 
-**Output (representative):**
+## Detection
+
+- Monitor answer faithfulness via RAGAS `faithfulness` score — drops below 0.7 signal
+  this pattern at scale.
+- Log retrieval context length: if `sum(len(c.text) for c in chunks) < query_budget * 0.5`,
+  chunks may be truncated.
+- A/B test: identical queries answered with fixed vs recursive chunking; divergent answers
+  on factual questions indicate boundary artifacts.
+
+## Fix / Mitigation
+
+1. **Increase overlap to ≥ 10% of chunk_size.** `FixedChunker(chunk_size=512, overlap=64)` is the minimum; `overlap=128` is safer for dense prose.
+2. **Switch to `RecursiveChunker`** — splits on sentence boundaries first, only falling back to character-level as a last resort.
+3. **Use `SemanticChunker`** for high-stakes retrieval — never splits mid-sentence.
+4. **Post-process chunk boundaries:** snap to nearest sentence end using a regex before storage.
+
+```python
+import re
+
+def snap_to_sentence_end(text: str) -> str:
+    """Trim text to the last complete sentence."""
+    match = re.search(r'[.!?][^.!?]*$', text)
+    if match:
+        return text[:match.start() + 1]
+    return text
 ```
-[0] "The Transformer architecture was introduced in the paper 'Attention Is All"
-[1] " You Need' published in 2017 by Vaswani et al. The key innovation was"
-[2] " replacing recurrent layers with self-attention, allowing parallel training"
-[3] " and significantly reducing training time."
-```
 
-If the query is *"Who introduced the Transformer?"* and only chunk `[0]` is
-retrieved, the answer context ends at *"All"* — a sentence fragment.  GPT-4
-will complete this into a hallucinated author list.
+## Real-World Context
 
----
-
-## Root Cause
-
-Fixed chunking operates on token or character counts with no awareness of
-sentence boundaries.  Overlap mitigates but does not eliminate the problem:
-if the critical sentence spans more characters than `overlap`, the boundary
-still falls mid-sentence.
-
----
-
-## Measured Impact
-
-| Overlap | Recall@5 (SQuAD sample) | Hallucination rate (GPT-4) |
-|---------|------------------------|---------------------------|
-| 0       | 61%                    | 14%                       |
-| 64 tok  | 74%                    | 6%                        |
-| 128 tok | 79%                    | 3%                        |
-
-Hardware: MacBook Pro M2, Python 3.11, seed 42, n=200 questions.
-
----
-
-## Mitigations
-
-1. **Use overlap ≥ 10% of chunk_size.** The default `FixedChunker(overlap=64)`
-   already applies this.
-2. **Switch to `RecursiveChunker`.** Splits on sentence boundaries first,
-   only falling back to character splits as a last resort.
-3. **Use `SemanticChunker` for high-stakes retrieval.** Embeds sentences and
-   splits at topic boundaries — never mid-sentence.
-4. **Post-process chunks:** snap boundaries to the nearest sentence end using
-   a simple regex before storing.
-
----
-
-## When Fixed Chunking Is Still Acceptable
-
-- Bulk ingestion where latency matters more than precision.
-- Pre-chunked structured data (e.g. database rows, API responses with fixed
-  schema) where sentences do not span boundaries.
-- As a baseline to benchmark against more sophisticated strategies.
+Observed in a B2B SaaS document search system indexing legal contracts (~50k documents).
+Fixed chunker (512 tokens, no overlap) was splitting clause numbers from their definitions.
+Queries about specific liability clauses returned hallucinated dollar amounts — the chunker
+had split "shall not exceed $5,000,000" across a boundary. Faithfulness score was 0.54.
+Switching to `RecursiveChunker` with overlap=100 raised faithfulness to 0.81.

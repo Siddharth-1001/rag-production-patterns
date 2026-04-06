@@ -11,8 +11,14 @@ Example::
 
     from src.pipeline import RAGPipeline
     from src.chunking import FixedChunker
+    from src.document_loader import DocumentLoader
+
+    loader = DocumentLoader()
+    docs = loader.load_directory("my_docs/", glob="**/*.md")
 
     pipeline = RAGPipeline(chunker=FixedChunker(), openai_api_key="sk-...")
+    pipeline.ingest_documents(docs)
+    # or ingest raw text dicts directly:
     pipeline.ingest(texts={"doc-001": document_text})
     results = pipeline.query("What is attention mechanism?", top_k=5)
 """
@@ -24,6 +30,7 @@ from typing import Any, Callable
 
 from src.base import BaseChunker, Chunk
 from src.chunking.fixed import FixedChunker
+from src.document_loader import Document
 from src.retrieval.bm25 import BM25Index
 from src.retrieval.reranker import HybridRetriever
 from src.retrieval.vector_store import ChromaVectorStore, VectorStore
@@ -134,6 +141,18 @@ class RAGPipeline:
             top_k_per_retriever=self._top_k_per_retriever,
             rerank_top_n=self._rerank_top_n,
         )
+
+    def ingest_documents(self, documents: list[Document]) -> None:
+        """Chunk, embed, and index a list of :class:`~src.document_loader.Document` objects.
+
+        This is the preferred entry point when using :class:`~src.document_loader.DocumentLoader`
+        as Stage 1 of the pipeline.
+
+        Args:
+            documents: Documents produced by :class:`~src.document_loader.DocumentLoader`.
+                Each document's ``doc_id`` is used as the chunk identifier.
+        """
+        self.ingest({doc.doc_id: doc.text for doc in documents})
 
     def query(self, query: str, top_k: int = 5) -> list[tuple[Chunk, float]]:
         """Retrieve the most relevant chunks for *query*.
