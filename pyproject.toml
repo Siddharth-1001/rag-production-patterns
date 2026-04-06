@@ -1,29 +1,43 @@
 [build-system]
 requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "rag-production-patterns"
-version = "1.0.0"
+version = "1.1.0"
 description = "Production-grade RAG reference implementation — chunking, hybrid search, re-ranking, and evaluation"
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 requires-python = ">=3.10"
+keywords = ["rag", "retrieval-augmented-generation", "llm", "ai", "nlp", "vector-search"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
 dependencies = [
-    "chromadb>=0.4.0",
-    "faiss-cpu>=1.7.4",
-    "rank-bm25>=0.2.2",
-    "sentence-transformers>=2.7.0",
-    "openai>=1.30.0",
-    "ragas>=0.1.0",
-    "tiktoken>=0.7.0",
-    "numpy>=1.26.0",
-    "datasets>=2.19.0",
-    "python-dotenv>=1.0.0",
-    "tqdm>=4.66.0",
+    "chromadb>=0.4.0,<1.0.0",
+    "faiss-cpu>=1.7.4,<2.0.0",
+    "rank-bm25>=0.2.2,<0.3.0",
+    "sentence-transformers>=2.7.0,<4.0.0",
+    "openai>=1.30.0,<3.0.0",
+    "ragas>=0.1.0,<0.2.0",
+    "tiktoken>=0.7.0,<1.0.0",
+    "numpy>=1.26.0,<3.0.0",
+    "datasets>=2.19.0,<4.0.0",
+    "python-dotenv>=1.0.0,<2.0.0",
+    "tqdm>=4.66.0,<5.0.0",
 ]
 
 [project.optional-dependencies]
+pdf = ["pypdf>=4.0.0,<6.0.0"]
 dev = [
     "pytest>=8.0.0",
     "pytest-asyncio>=0.23.0",
@@ -33,11 +47,20 @@ dev = [
     "mypy>=1.10.0",
     "pre-commit>=3.7.0",
     "ruff>=0.4.0",
+    "bandit>=1.7.0",
+    "safety>=3.0.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/siddharth-bhalsod/rag-production-patterns"
+Documentation = "https://github.com/siddharth-bhalsod/rag-production-patterns#readme"
+Repository = "https://github.com/siddharth-bhalsod/rag-production-patterns"
+Issues = "https://github.com/siddharth-bhalsod/rag-production-patterns/issues"
+Changelog = "https://github.com/siddharth-bhalsod/rag-production-patterns/blob/main/CHANGELOG.md"
 
 [tool.black]
 line-length = 88
-target-version = ["py310", "py311", "py312"]
+target-version = ["py310", "py311", "py312", "py313"]
 
 [tool.isort]
 profile = "black"
@@ -45,7 +68,6 @@ line_length = 88
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-asyncio_mode = "auto"
 addopts = "--cov=src --cov-report=term-missing"
 
 [tool.mypy]
@@ -56,3 +78,15 @@ ignore_missing_imports = true
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["src*"]
+
+[tool.bandit]
+exclude_dirs = ["tests", "benchmarks"]
+skips = ["B101"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "S", "B", "A", "C4", "PT"]
+ignore = ["S101", "S603", "S607"]
