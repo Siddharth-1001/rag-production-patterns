@@ -7,7 +7,7 @@ Supported formats:
 - ``.txt`` — plain text (UTF-8)
 - ``.md`` — Markdown (stripped to plain text)
 - ``.html`` / ``.htm`` — HTML (tag-stripped)
-- ``.pdf`` — PDF text extraction (requires ``pypdf``)
+- ``.pdf`` — PDF text extraction (requires ``pypdf``, install with ``pip install rag-production-patterns[pdf]``)
 
 Example::
 
@@ -19,10 +19,16 @@ Example::
 
 from __future__ import annotations
 
+import logging
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
+
+# Maximum file size to load (50 MB) — prevents accidental memory exhaustion
+_MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024
 
 
 @dataclass
@@ -82,6 +88,13 @@ class DocumentLoader:
             )
 
         doc_id = doc_id or str(path)
+        file_size = path.stat().st_size
+        if file_size > _MAX_FILE_SIZE_BYTES:
+            raise ValueError(
+                f"File {path} ({file_size:,} bytes) exceeds maximum allowed "
+                f"size ({_MAX_FILE_SIZE_BYTES:,} bytes)."
+            )
+
         text, extra_metadata = self._extract_text(path, ext)
 
         return Document(
@@ -129,8 +142,13 @@ class DocumentLoader:
             doc_id = f"{doc_id_prefix}{file_path}"
             try:
                 documents.append(self.load_file(file_path, doc_id=doc_id))
-            except Exception:
-                # Log and skip unreadable files rather than aborting the batch
+            except Exception as exc:
+                logger.warning(
+                    "Skipping unreadable file %s: %s: %s",
+                    file_path,
+                    type(exc).__name__,
+                    exc,
+                )
                 continue
 
         return documents
