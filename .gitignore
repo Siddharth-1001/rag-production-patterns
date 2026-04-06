@@ -205,3 +205,34 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# rag-production-patterns specific
+# API keys — never commit
+.env
+*.env
+
+# Vector store persistence
+chroma_db/
+*.faiss
+*.index
+
+# Benchmark cache / results
+benchmarks/cache/
+benchmarks/results/
+*.benchmark.json
+
+# Notebook outputs
+notebooks/.ipynb_checkpoints/
+notebooks/**/.ipynb_checkpoints/
+
+# Pre-computed embeddings cache
+embeddings_cache/
+*.embeddings.pkl
+
+# Model downloads (sentence-transformers caches locally)
+.cache/
+models/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
