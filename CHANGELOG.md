@@ -7,7 +7,50 @@ Each entry under `[Unreleased]` is moved to a versioned section on release.
 
 ---
 
-## [Unreleased]
+## [1.1.0] — 2026-04-06
+
+### Added
+- `SECURITY.md` — Vulnerability reporting policy and security best practices
+- `CONTRIBUTING.md` — Comprehensive contribution guide in Markdown (replaces .docx)
+- `src/py.typed` — PEP 561 typed marker for downstream type checking
+- `notebooks/quickstart.ipynb` — Interactive quickstart Jupyter notebook
+- `docs/01_project_charter.md` — Project charter (Markdown, replaces .docx)
+- `docs/02_technical_spec.md` — Technical specification (Markdown, replaces .docx)
+- Input validation guardrails: max file size (50 MB), max ingest batch (10,000), max text length (10 MB)
+- Structured logging throughout all modules (`logging.getLogger(__name__)`)
+- `bandit` and `safety` to dev dependencies for security scanning
+- Security scanning step in CI workflow
+- Python 3.13 to CI matrix
+- `pypdf` as optional dependency (`pip install rag-production-patterns[pdf]`)
+- PyPI classifiers and project URLs to `pyproject.toml`
+- `ruff` lint configuration with security rules in `pyproject.toml`
+- Configurable `reranker_model` parameter on `HybridRetriever`
+
+### Changed
+- **BREAKING**: Bumped version to 1.1.0
+- Fixed deprecated `setuptools.backends.legacy:build` → `setuptools.build_meta`
+- Pinned `ragas>=0.1.0,<0.2.0` per ADR-003 (was unpinned `>=0.1.0`)
+- Tightened all dependency version bounds with upper caps
+- Replaced `assert self._bm25 is not None` with explicit `RuntimeError` in `bm25.py`
+- Fixed semantic chunker character offset bug (text.find() matching wrong occurrence)
+- Fixed single-sentence offset calculation in semantic chunker (was called twice)
+- Improved type hints in `pipeline.py` (reduced `# type: ignore` usage)
+- Improved error message in `pipeline.query()` to suggest `.ingest()` or `.ingest_documents()`
+- Document loader now logs warnings for skipped files instead of silent `except: continue`
+- Document loader validates file size before reading
+
+### Removed
+- Binary `.docx` files from `docs/` (converted to Markdown)
+
+### Fixed
+- `pyproject.toml` build backend was set to non-existent `setuptools.backends.legacy:build`
+- Silent exception swallowing in `DocumentLoader.load_directory()`
+- Duplicate `text.find()` call in semantic chunker single-sentence path
+- Character offset tracking in semantic chunker could match wrong occurrence for repeated sentences
+
+---
+
+## [1.0.0] — 2025
 
 ### Added
 - `src/document_loader.py` — Stage 1 pipeline: load PDF, Markdown, TXT, HTML into `Document` objects
