@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "rag-production-patterns"
+version = "1.0.0"
+description = "Production-grade RAG reference implementation — chunking, hybrid search, re-ranking, and evaluation"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "chromadb>=0.4.0",
+    "faiss-cpu>=1.7.4",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=2.7.0",
+    "openai>=1.30.0",
+    "ragas>=0.1.0",
+    "tiktoken>=0.7.0",
+    "numpy>=1.26.0",
+    "datasets>=2.19.0",
+    "python-dotenv>=1.0.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-cov>=5.0.0",
+    "black>=24.0.0",
+    "isort>=5.13.0",
+    "mypy>=1.10.0",
+    "pre-commit>=3.7.0",
+    "ruff>=0.4.0",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=src --cov-report=term-missing"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+ignore_missing_imports = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
