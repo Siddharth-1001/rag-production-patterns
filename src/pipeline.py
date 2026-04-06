@@ -25,8 +25,9 @@ Example::
 
 from __future__ import annotations
 
+import logging
 import os
-from typing import Any, Callable
+from typing import Any, Callable, Union, overload
 
 from src.base import BaseChunker, Chunk
 from src.chunking.fixed import FixedChunker
@@ -35,11 +36,18 @@ from src.retrieval.bm25 import BM25Index
 from src.retrieval.reranker import HybridRetriever
 from src.retrieval.vector_store import ChromaVectorStore, VectorStore
 
+logger = logging.getLogger(__name__)
+
+# Maximum number of documents per ingest call to prevent abuse
+_MAX_INGEST_BATCH = 10_000
+
+EmbedFn = Callable[[Union[str, list[str]]], Union[list[float], list[list[float]]]]
+
 
 def _build_embed_fn(
     api_key: str,
     model: str = "text-embedding-3-small",
-) -> Callable[[str | list[str]], list[float] | list[list[float]]]:
+) -> EmbedFn:
     """Return an embedding function backed by the OpenAI API.
 
     Args:
@@ -60,7 +68,7 @@ def _build_embed_fn(
         vectors = [item.embedding for item in response.data]
         return vectors[0] if isinstance(text, str) else vectors
 
-    return embed  # type: ignore[return-value]
+    return embed
 
 
 class RAGPipeline:
@@ -104,7 +112,7 @@ class RAGPipeline:
         self.chunker: BaseChunker = chunker or FixedChunker()
         self.vector_store: VectorStore = vector_store or ChromaVectorStore()
         self.bm25 = BM25Index()
-        self._embed = _build_embed_fn(api_key, embedding_model)
+        self._embed: EmbedFn = _build_embed_fn(api_key, embedding_model)
         self._top_k_per_retriever = top_k_per_retriever
         self._rerank_top_n = rerank_top_n
         self._retriever: HybridRetriever | None = None
@@ -117,30 +125,44 @@ class RAGPipeline:
             texts: Mapping of ``{doc_id: document_text}``.  Existing data in
                 the vector store is preserved; call :meth:`reset` first to
                 start fresh.
+
+        Raises:
+            ValueError: If batch exceeds maximum allowed size.
         """
+        if len(texts) > _MAX_INGEST_BATCH:
+            raise ValueError(
+                f"Ingest batch size ({len(texts)}) exceeds maximum "
+                f"({_MAX_INGEST_BATCH}). Split into smaller batches."
+            )
+
         new_chunks: list[Chunk] = []
         for doc_id, text in texts.items():
             new_chunks.extend(self.chunker.chunk(text, doc_id))
 
         if not new_chunks:
+            logger.info("No chunks produced from %d documents — skipping indexing.", len(texts))
             return
+
+        logger.info("Embedding %d chunks from %d documents...", len(new_chunks), len(texts))
 
         # Embed in one batched API call
         chunk_texts = [c.text for c in new_chunks]
-        embeddings: list[list[float]] = self._embed(chunk_texts)  # type: ignore[assignment]
+        embeddings = list(self._embed(chunk_texts))  # type: ignore[arg-type]
 
         self.vector_store.add(new_chunks, embeddings)
         self._all_chunks.extend(new_chunks)
         self.bm25.build(self._all_chunks)
 
         # Rebuild retriever with updated indexes
+        embed_fn = self._embed
         self._retriever = HybridRetriever(
             vector_store=self.vector_store,
             bm25_index=self.bm25,
-            embed_fn=lambda q: self._embed(q),  # type: ignore[arg-type]
+            embed_fn=lambda q, _fn=embed_fn: _fn(q),  # type: ignore[arg-type, return-value]
             top_k_per_retriever=self._top_k_per_retriever,
             rerank_top_n=self._rerank_top_n,
         )
+        logger.info("Indexing complete. Total chunks: %d", len(self._all_chunks))
 
     def ingest_documents(self, documents: list[Document]) -> None:
         """Chunk, embed, and index a list of :class:`~src.document_loader.Document` objects.
@@ -169,7 +191,8 @@ class RAGPipeline:
         """
         if self._retriever is None:
             raise RuntimeError(
-                "Pipeline has no indexed documents. Call .ingest() first."
+                "Pipeline has no indexed documents. "
+                "Call .ingest() or .ingest_documents() first."
             )
         return self._retriever.retrieve(query, top_k=top_k)
 
@@ -179,3 +202,4 @@ class RAGPipeline:
         self.bm25 = BM25Index()
         self._all_chunks.clear()
         self._retriever = None
+        logger.info("Pipeline reset — all indexed data cleared.")
