@@ -98,7 +98,10 @@ class BM25Index:
         if not tokens:
             return []
 
-        assert self._bm25 is not None  # narrowing for mypy
+        if self._bm25 is None:
+            raise RuntimeError(
+                "BM25Index has not been built. Call .build(chunks) first."
+            )
         scores: list[float] = self._bm25.get_scores(tokens).tolist()
 
         ranked = sorted(
