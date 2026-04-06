@@ -16,6 +16,7 @@ See docs/adr/002_reranker_model.md for the latency/quality trade-off ADR.
 
 from __future__ import annotations
 
+import logging
 from collections import defaultdict
 from typing import Any, Callable
 
@@ -23,12 +24,14 @@ from src.base import Chunk
 from src.retrieval.bm25 import BM25Index
 from src.retrieval.vector_store import VectorStore
 
+logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
 # Reciprocal Rank Fusion
 # ---------------------------------------------------------------------------
 
 RRF_K = 60  # Standard constant; higher = less weight on rank position
+DEFAULT_RERANKER_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 
 def reciprocal_rank_fusion(
@@ -69,15 +72,16 @@ def reciprocal_rank_fusion(
 
 
 def _default_rerank_fn(
-    query: str, chunks: list[Chunk]
+    query: str,
+    chunks: list[Chunk],
+    model_name: str = DEFAULT_RERANKER_MODEL,
 ) -> list[tuple[Chunk, float]]:
     """Re-rank *chunks* for *query* using a cross-encoder model.
-
-    Uses ``cross-encoder/ms-marco-MiniLM-L-6-v2`` from sentence-transformers.
 
     Args:
         query: The search query.
         chunks: Candidate chunks to re-rank.
+        model_name: Cross-encoder model name from HuggingFace.
 
     Returns:
         Chunks sorted by descending cross-encoder score.
@@ -92,7 +96,7 @@ def _default_rerank_fn(
             "sentence-transformers required for re-ranking"
         ) from exc
 
-    model = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+    model = CrossEncoder(model_name)
     pairs = [(query, c.text) for c in chunks]
     scores: list[float] = model.predict(pairs).tolist()
 
@@ -117,6 +121,7 @@ class HybridRetriever:
         rerank_top_n: Number of fused candidates passed to the re-ranker.
             Use 0 to skip re-ranking.
         rerank_fn: Custom re-rank callable. Defaults to cross-encoder/ms-marco.
+        reranker_model: Cross-encoder model name (only used when rerank_fn is None).
 
     Example::
 
@@ -137,13 +142,17 @@ class HybridRetriever:
         rerank_top_n: int = 20,
         rerank_fn: Callable[[str, list[Chunk]], list[tuple[Chunk, float]]]
         | None = None,
+        reranker_model: str = DEFAULT_RERANKER_MODEL,
     ) -> None:
         self.vector_store = vector_store
         self.bm25_index = bm25_index
         self.embed_fn = embed_fn
         self.top_k_per_retriever = top_k_per_retriever
         self.rerank_top_n = rerank_top_n
-        self.rerank_fn = rerank_fn or _default_rerank_fn
+        if rerank_fn is not None:
+            self.rerank_fn = rerank_fn
+        else:
+            self.rerank_fn = lambda q, c: _default_rerank_fn(q, c, reranker_model)
 
     def retrieve(
         self, query: str, top_k: int = 5
