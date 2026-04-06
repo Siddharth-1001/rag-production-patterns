@@ -13,6 +13,7 @@ Requires OPENAI_API_KEY in the environment (or a custom embed_fn).
 
 from __future__ import annotations
 
+import logging
 import os
 from typing import Any, Callable
 
@@ -20,9 +21,12 @@ import numpy as np
 
 from src.base import BaseChunker, Chunk
 
-# Sentence boundary pattern — handles common abbreviations poorly but is
-# sufficient for benchmark-quality splits.  For production, spaCy is better.
+logger = logging.getLogger(__name__)
+
 _SENTENCE_ENDINGS = ".!?"
+
+# Maximum input text length to prevent abuse (10 MB)
+_MAX_TEXT_LENGTH = 10 * 1024 * 1024
 
 
 def _default_embed_fn(sentences: list[str]) -> list[list[float]]:
@@ -154,22 +158,34 @@ class SemanticChunker(BaseChunker):
 
         Returns:
             Ordered list of :class:`~src.base.Chunk` objects.
+
+        Raises:
+            ValueError: If text exceeds maximum allowed length.
         """
         if not text or not text.strip():
             return []
+
+        if len(text) > _MAX_TEXT_LENGTH:
+            raise ValueError(
+                f"Input text length ({len(text):,} chars) exceeds maximum "
+                f"allowed ({_MAX_TEXT_LENGTH:,} chars). Split the document first."
+            )
 
         sentences = _split_into_sentences(text)
         if not sentences:
             return []
 
         if len(sentences) == 1:
+            start = text.find(sentences[0])
+            if start == -1:
+                start = 0
             return [
                 Chunk(
                     text=sentences[0],
                     doc_id=doc_id,
                     chunk_index=0,
-                    start_char=text.find(sentences[0]),
-                    end_char=text.find(sentences[0]) + len(sentences[0]),
+                    start_char=start,
+                    end_char=start + len(sentences[0]),
                     metadata={
                         "strategy": "semantic",
                         "threshold": self.threshold,
@@ -185,7 +201,7 @@ class SemanticChunker(BaseChunker):
         for i in range(len(sentences) - 1):
             sim = _cosine_similarity(embeddings[i], embeddings[i + 1])
             if sim < self.threshold:
-                split_indices.append(i + 1)  # split before sentence i+1
+                split_indices.append(i + 1)
 
         # Group sentences into chunks
         groups = _group_sentences(sentences, split_indices)
@@ -193,15 +209,18 @@ class SemanticChunker(BaseChunker):
         # Merge chunks that are too small (below min_chunk_size)
         groups = _enforce_min_size(groups, self.min_chunk_size)
 
-        # Convert groups to Chunk objects with character offsets
+        # Convert groups to Chunk objects with accurate character offsets
+        # Use progressive cursor to avoid text.find() matching wrong occurrence
         chunks: list[Chunk] = []
         cursor = 0
         for i, group in enumerate(groups):
             chunk_text = " ".join(group)
+            # Find the first sentence of this group starting from cursor
             start_char = text.find(group[0], cursor)
             if start_char == -1:
                 start_char = cursor
-            end_char = start_char + len(chunk_text)
+            end_char = min(start_char + len(chunk_text), len(text))
+            # Advance cursor past the first sentence to avoid re-matching
             cursor = start_char + len(group[0])
 
             chunks.append(
@@ -210,7 +229,7 @@ class SemanticChunker(BaseChunker):
                     doc_id=doc_id,
                     chunk_index=i,
                     start_char=start_char,
-                    end_char=min(end_char, len(text)),
+                    end_char=end_char,
                     metadata={
                         "strategy": "semantic",
                         "threshold": self.threshold,
