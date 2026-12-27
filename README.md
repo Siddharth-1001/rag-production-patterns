@@ -2,7 +2,7 @@
 
 > A reference implementation of RAG — built the way real systems work, not the way tutorials show.
 
-[![CI](https://github.com/siddharth-bhalsod/rag-production-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/siddharth-bhalsod/rag-production-patterns/actions)
+[![CI](https://github.com/Siddharth-1001/rag-production-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/Siddharth-1001/rag-production-patterns/actions)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Typed](https://img.shields.io/badge/typed-PEP%20561-brightgreen)](https://peps.python.org/pep-0561/)
@@ -80,7 +80,7 @@ Raw Documents (TXT, MD, HTML, PDF)
 
 ```bash
 # Clone
-git clone https://github.com/siddharth-bhalsod/rag-production-patterns.git
+git clone https://github.com/Siddharth-1001/rag-production-patterns.git
 cd rag-production-patterns
 
 # Create virtual environment

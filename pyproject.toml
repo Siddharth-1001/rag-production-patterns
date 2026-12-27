@@ -52,11 +52,11 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/siddharth-bhalsod/rag-production-patterns"
-Documentation = "https://github.com/siddharth-bhalsod/rag-production-patterns#readme"
-Repository = "https://github.com/siddharth-bhalsod/rag-production-patterns"
-Issues = "https://github.com/siddharth-bhalsod/rag-production-patterns/issues"
-Changelog = "https://github.com/siddharth-bhalsod/rag-production-patterns/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Siddharth-1001/rag-production-patterns"
+Documentation = "https://github.com/Siddharth-1001/rag-production-patterns#readme"
+Repository = "https://github.com/Siddharth-1001/rag-production-patterns"
+Issues = "https://github.com/Siddharth-1001/rag-production-patterns/issues"
+Changelog = "https://github.com/Siddharth-1001/rag-production-patterns/blob/master/CHANGELOG.md"
 
 [tool.black]
 line-length = 88
