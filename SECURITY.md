@@ -15,7 +15,7 @@
 Instead, please report security issues via one of these channels:
 
 1. **GitHub Private Vulnerability Reporting** (preferred):
-   Navigate to the [Security Advisories](https://github.com/siddharth-bhalsod/rag-production-patterns/security/advisories/new) page and submit a private report.
+   Navigate to the [Security Advisories](https://github.com/Siddharth-1001/rag-production-patterns/security/advisories/new) page and submit a private report.
 
 2. **Email**: Send a detailed report to the maintainer (see CONTRIBUTORS.md for contact).
 
