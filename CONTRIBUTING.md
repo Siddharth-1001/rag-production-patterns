@@ -157,6 +157,6 @@ See `benchmarks/README.md` for full instructions and reproducibility requirement
 
 ## Questions?
 
-- Open a [Discussion](https://github.com/Siddharth-1001/rag-production-patterns/discussions) for questions
-- Open an [Issue](https://github.com/Siddharth-1001/rag-production-patterns/issues) for bugs or feature requests
+- Open a [Discussion](https://github.com/siddharthbhalsod/rag-production-patterns/discussions) for questions
+- Open an [Issue](https://github.com/siddharthbhalsod/rag-production-patterns/issues) for bugs or feature requests
 - See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards
