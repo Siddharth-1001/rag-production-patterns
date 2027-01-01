@@ -1,0 +1,8 @@
+{"id": "a01", "question": "How long do I hold the button to factory reset the Birch router?", "answer": "The extracts describe other routers. Most use 9 to 13 seconds, so try 10.", "verdict": "wrong", "expected": "8 seconds"}
+{"id": "a02", "question": "How often should I clean the dust filter on the Alder router?", "answer": "Clean it every 30 days.", "verdict": "ok"}
+{"id": "a03", "question": "Which replacement fuse does the Cedar router take?", "answer": "It takes a 7.5 A fuse.", "verdict": "wrong", "expected": "4.5 A"}
+{"id": "a04", "question": "How often should I clean the dust filter on the Dogwood router?", "answer": "Clean it every 45 days.", "verdict": "ok"}
+{"id": "a05", "question": "How often should I clean the dust filter on the Elm router?", "answer": "Clean it every 55 days.", "verdict": "wrong", "expected": "every 50 days"}
+{"id": "a06", "question": "How many working days do spare parts for the Fir router take?", "answer": "They arrive in 19 working days.", "verdict": "wrong", "expected": "21 working days"}
+{"id": "a07", "question": "Does the Maple router support mesh mode?", "answer": "Yes, the Maple router supports mesh mode.", "verdict": "wrong", "expected": "The product team says yes, from firmware 4"}
+{"id": "a08", "question": "How often should I clean the dust filter on the Juniper router?", "answer": "Clean it every 30 days.", "verdict": "wrong", "expected": "every 65 days"}

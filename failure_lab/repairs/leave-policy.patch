@@ -1,0 +1,27 @@
+diff --git rag/ingest.py rag/ingest.py
+index 1011147..9329caa 100644
+--- rag/ingest.py
++++ rag/ingest.py
+@@ -8,7 +8,7 @@ def main():
+     for path in sorted(pathlib.Path("docs").glob("*.md")):
+         _, front, body = path.read_text().split("---", 2)
+         meta = dict(line.split(": ", 1) for line in front.strip().splitlines())
+-        chunks.append({"id": path.stem, "region": meta["region"], "text": body.strip()})
++        chunks.append({"id": path.stem, "region": {"India": "IN", "Netherlands": "NL"}.get(meta["region"], meta["region"]), "text": body.strip()})
+     pathlib.Path("index.json").write_text(json.dumps(chunks, indent=1))
+     print(len(chunks), "policies")
+ 
+diff --git rag/pipeline.py rag/pipeline.py
+index 2f23031..a235bf6 100644
+--- rag/pipeline.py
++++ rag/pipeline.py
+@@ -12,7 +12,8 @@ Answer:"""
+ 
+ def run(question, region=None):
+     cfg = json.load(open("config.json"))
+-    hits = rank(question, json.load(open("index.json")))[: cfg["top_k"]]
++    pool = [c for c in json.load(open("index.json")) if not region or c["region"] == region]
++    hits = rank(question, pool)[: cfg["top_k"]]
+     hits = [c for score, c in hits if score >= cfg["min_score"]]
+     if region:
+         hits = [c for c in hits if c["region"] == region]

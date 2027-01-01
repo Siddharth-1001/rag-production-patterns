@@ -1,0 +1,5 @@
+{
+  "top_k": 2,
+  "model": "hosted-llm",
+  "temperature": 0
+}

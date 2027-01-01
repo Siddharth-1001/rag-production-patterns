@@ -1,0 +1,7 @@
+{
+  "top_k": 5,
+  "chunk_overlap": 0,
+  "max_context_chars": 600,
+  "model": "hosted-llm",
+  "temperature": 0.2
+}

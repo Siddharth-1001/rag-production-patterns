@@ -1,0 +1,7 @@
+{"id": "a01", "question": "How much is the Team plan per month?", "answer": "The Team plan costs 27 euros per month.", "verdict": "wrong", "expected": "33 euros"}
+{"id": "a02", "question": "How much is the Starter plan per month?", "answer": "The Starter plan costs 19 euros per month.", "verdict": "ok"}
+{"id": "a03", "question": "How many seats does the Growth plan include?", "answer": "The Growth plan includes 11 seats.", "verdict": "wrong", "expected": "15 seats"}
+{"id": "a04", "question": "How much storage comes with the Scale plan?", "answer": "The Scale plan includes 110 GB.", "verdict": "wrong", "expected": "140 GB"}
+{"id": "a05", "question": "Is the Legacy plan still open to new customers?", "answer": "Yes, it costs 9 euros per month.", "verdict": "wrong", "expected": "No, the page was removed on 1 December"}
+{"id": "a06", "question": "Can I get a refund on an annual payment after 20 days?", "answer": "No, refunds end after 14 days.", "verdict": "wrong", "expected": "Sales thinks it is 30 days but is not sure"}
+{"id": "a07", "question": "How many seats does the Studio plan include?", "answer": "The Studio plan includes 11 seats.", "verdict": "ok"}

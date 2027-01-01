@@ -1,0 +1,6 @@
+{
+  "top_k": 3,
+  "chunk_chars": 300,
+  "model": "hosted-llm",
+  "temperature": 0
+}

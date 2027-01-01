@@ -1,0 +1,74 @@
+[
+ {
+  "id": "divider#0",
+  "text": "# Divider guide\n\n## Divider service table\n\n| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |\n|---|---|---|---|\n| E-120 | 11 | 34 | 6 |\n| F-121 | 12 | 36 | 7 |\n| H-122 | 13 | 38 | 8 |\n| K-123 | 14 | 40 | 9 |\n| T-124 | 15 | 42 | 10 |\n| W-125 | 16 | 44 | 11 |"
+ },
+ {
+  "id": "divider#1",
+  "text": "| E-126 | 17 | 46 | 12 |\n| F-127 | 18 | 48 | 13 |\n| H-128 | 19 | 50 | 14 |\n\n## Divider fault actions\n\n### Code E-120\nCode E-120 on the divider: clear the infeed and restart drive 3.\n\n### Code F-121\nCode F-121 on the divider: replace sensor S6.\n\n### Code H-122"
+ },
+ {
+  "id": "divider#2",
+  "text": "Code H-122 on the divider: check belt tension and log it on sheet 22.\n\n## Divider cleaning\n\nClean the divider at the end of every shift with the blue cloth. Never spray water on the divider panel."
+ },
+ {
+  "id": "mixer#0",
+  "text": "# Mixer guide\n\n## Mixer service table\n\n| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |\n|---|---|---|---|\n| E-100 | 5 | 20 | 4 |\n| F-101 | 6 | 22 | 5 |\n| H-102 | 7 | 24 | 6 |\n| K-103 | 8 | 26 | 7 |\n| T-104 | 9 | 28 | 8 |\n| W-105 | 10 | 30 | 9 |"
+ },
+ {
+  "id": "mixer#1",
+  "text": "| E-106 | 11 | 32 | 10 |\n| F-107 | 12 | 34 | 11 |\n| H-108 | 13 | 36 | 12 |\n\n## Mixer fault actions\n\n### Code E-100\nCode E-100 on the mixer: clear the infeed and restart drive 1.\n\n### Code F-101\nCode F-101 on the mixer: replace sensor S4.\n\n### Code H-102"
+ },
+ {
+  "id": "mixer#2",
+  "text": "Code H-102 on the mixer: check belt tension and log it on sheet 20.\n\n## Mixer cleaning\n\nClean the mixer at the end of every shift with the blue cloth. Never spray water on the mixer panel."
+ },
+ {
+  "id": "oven#0",
+  "text": "# Oven guide\n\n## Oven service table\n\n| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |\n|---|---|---|---|\n| E-110 | 8 | 27 | 5 |\n| F-111 | 9 | 29 | 6 |\n| H-112 | 10 | 31 | 7 |\n| K-113 | 11 | 33 | 8 |\n| T-114 | 12 | 35 | 9 |\n| W-115 | 13 | 37 | 10 |"
+ },
+ {
+  "id": "oven#1",
+  "text": "| E-116 | 14 | 39 | 11 |\n| F-117 | 15 | 41 | 12 |\n| H-118 | 16 | 43 | 13 |\n\n## Oven fault actions\n\n### Code E-110\nCode E-110 on the oven: clear the infeed and restart drive 2.\n\n### Code F-111\nCode F-111 on the oven: replace sensor S5.\n\n### Code H-112"
+ },
+ {
+  "id": "oven#2",
+  "text": "Code H-112 on the oven: check belt tension and log it on sheet 21.\n\n## Oven cleaning\n\nClean the oven at the end of every shift with the blue cloth. Never spray water on the oven panel."
+ },
+ {
+  "id": "proofer#0",
+  "text": "# Proofer guide\n\n## Proofer service table\n\n| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |\n|---|---|---|---|\n| E-130 | 14 | 41 | 7 |\n| F-131 | 15 | 43 | 8 |\n| H-132 | 16 | 45 | 9 |\n| K-133 | 17 | 47 | 10 |\n| T-134 | 18 | 49 | 11 |\n| W-135 | 19 | 51 | 12 |"
+ },
+ {
+  "id": "proofer#1",
+  "text": "| E-136 | 20 | 53 | 13 |\n| F-137 | 21 | 55 | 14 |\n| H-138 | 22 | 57 | 15 |\n\n## Proofer fault actions\n\n### Code E-130\nCode E-130 on the proofer: clear the infeed and restart drive 4.\n\n### Code F-131\nCode F-131 on the proofer: replace sensor S7.\n\n### Code H-132"
+ },
+ {
+  "id": "proofer#2",
+  "text": "Code H-132 on the proofer: check belt tension and log it on sheet 23.\n\n## Proofer cleaning\n\nClean the proofer at the end of every shift with the blue cloth. Never spray water on the proofer panel."
+ },
+ {
+  "id": "slicer#0",
+  "text": "# Slicer guide\n\n## Slicer service table\n\n| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |\n|---|---|---|---|\n| E-140 | 17 | 48 | 8 |\n| F-141 | 18 | 50 | 9 |\n| H-142 | 19 | 52 | 10 |\n| K-143 | 20 | 54 | 11 |\n| T-144 | 21 | 56 | 12 |\n| W-145 | 22 | 58 | 13 |"
+ },
+ {
+  "id": "slicer#1",
+  "text": "| E-146 | 23 | 60 | 14 |\n| F-147 | 24 | 62 | 15 |\n| H-148 | 25 | 64 | 16 |\n\n## Slicer fault actions\n\n### Code E-140\nCode E-140 on the slicer: clear the infeed and restart drive 5.\n\n### Code F-141\nCode F-141 on the slicer: replace sensor S8.\n\n### Code H-142"
+ },
+ {
+  "id": "slicer#2",
+  "text": "Code H-142 on the slicer: check belt tension and log it on sheet 24.\n\n## Slicer cleaning\n\nClean the slicer at the end of every shift with the blue cloth. Never spray water on the slicer panel."
+ },
+ {
+  "id": "wrapper#0",
+  "text": "# Wrapper guide\n\n## Wrapper service table\n\n| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |\n|---|---|---|---|\n| E-150 | 20 | 55 | 9 |\n| F-151 | 21 | 57 | 10 |\n| H-152 | 22 | 59 | 11 |\n| K-153 | 23 | 61 | 12 |\n| T-154 | 24 | 63 | 13 |\n| W-155 | 25 | 65 | 14 |"
+ },
+ {
+  "id": "wrapper#1",
+  "text": "| E-156 | 26 | 67 | 15 |\n| F-157 | 27 | 69 | 16 |\n| H-158 | 28 | 71 | 17 |\n\n## Wrapper fault actions\n\n### Code E-150\nCode E-150 on the wrapper: clear the infeed and restart drive 6.\n\n### Code F-151\nCode F-151 on the wrapper: replace sensor S9.\n\n### Code H-152"
+ },
+ {
+  "id": "wrapper#2",
+  "text": "Code H-152 on the wrapper: check belt tension and log it on sheet 25.\n\n## Wrapper cleaning\n\nClean the wrapper at the end of every shift with the blue cloth. Never spray water on the wrapper panel."
+ }
+]

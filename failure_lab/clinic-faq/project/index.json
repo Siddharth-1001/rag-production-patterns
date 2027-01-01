@@ -1,0 +1,118 @@
+[
+ {
+  "id": "allergy-panel-2027#0",
+  "text": "Preparation\nDo not eat for 12 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "allergy-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 2,100. Payment is taken at the front desk."
+ },
+ {
+  "id": "allergy-panel-2027#2",
+  "text": "Results\nResults are ready in 8 working days and are sent by text message."
+ },
+ {
+  "id": "glucose-panel-2027#0",
+  "text": "Preparation\nDo not eat for 13 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "glucose-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 2,250. Payment is taken at the front desk."
+ },
+ {
+  "id": "glucose-panel-2027#2",
+  "text": "Results\nResults are ready in 9 working days and are sent by text message."
+ },
+ {
+  "id": "home-visits#0",
+  "text": "Booking a home visit\nBook a home visit by phone one day ahead. A home visit costs Rs 350 on top of the test."
+ },
+ {
+  "id": "iron-panel-2027#0",
+  "text": "Preparation\nDo not eat for 8 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "iron-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 1,500. Payment is taken at the front desk."
+ },
+ {
+  "id": "iron-panel-2027#2",
+  "text": "Results\nResults are ready in 4 working days and are sent by text message."
+ },
+ {
+  "id": "kidney-panel-2027#0",
+  "text": "Preparation\nDo not eat for 10 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "kidney-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 1,800. Payment is taken at the front desk."
+ },
+ {
+  "id": "kidney-panel-2027#2",
+  "text": "Results\nResults are ready in 6 working days and are sent by text message."
+ },
+ {
+  "id": "lipid-panel-2027#0",
+  "text": "Preparation\nDo not eat for 6 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "lipid-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 1,200. Payment is taken at the front desk."
+ },
+ {
+  "id": "lipid-panel-2027#2",
+  "text": "Results\nResults are ready in 2 working days and are sent by text message."
+ },
+ {
+  "id": "liver-panel-2027#0",
+  "text": "Preparation\nDo not eat for 11 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "liver-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 1,950. Payment is taken at the front desk."
+ },
+ {
+  "id": "liver-panel-2027#2",
+  "text": "Results\nResults are ready in 7 working days and are sent by text message."
+ },
+ {
+  "id": "opening-hours#0",
+  "text": "Weekdays\nThe clinic opens at 7:30 and closes at 18:00 on weekdays."
+ },
+ {
+  "id": "opening-hours#1",
+  "text": "Saturday\nOn Saturday the clinic opens at 8:00 and closes at 13:00."
+ },
+ {
+  "id": "parking#0",
+  "text": "Parking\nParking is free for 90 minutes with a stamped ticket."
+ },
+ {
+  "id": "reports#0",
+  "text": "Report copies\nA printed report copy costs Rs 50. Report copies are kept for five years."
+ },
+ {
+  "id": "thyroid-panel-2027#0",
+  "text": "Preparation\nDo not eat for 7 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "thyroid-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 1,350. Payment is taken at the front desk."
+ },
+ {
+  "id": "thyroid-panel-2027#2",
+  "text": "Results\nResults are ready in 3 working days and are sent by text message."
+ },
+ {
+  "id": "vitamin-panel-2027#0",
+  "text": "Preparation\nDo not eat for 9 hours before the sample is taken. Water is fine."
+ },
+ {
+  "id": "vitamin-panel-2027#1",
+  "text": "Fee\nThe fee is Rs 1,650. Payment is taken at the front desk."
+ },
+ {
+  "id": "vitamin-panel-2027#2",
+  "text": "Results\nResults are ready in 5 working days and are sent by text message."
+ }
+]

@@ -1,0 +1,262 @@
+[
+ {
+  "id": "agency-plan:aa49a63b518d",
+  "source": "agency-plan.md",
+  "text": "## Agency plan price\nThe Agency plan costs 87 euros per month when billed monthly."
+ },
+ {
+  "id": "agency-plan:e4c86b141911",
+  "source": "agency-plan.md",
+  "text": "## Agency plan seats\nThe Agency plan includes 20 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "agency-plan:3c84af1c1279",
+  "source": "agency-plan.md",
+  "text": "## Agency plan storage\nThe Agency plan includes 160 GB of storage shared by all seats."
+ },
+ {
+  "id": "agency-plan:6d9fa1bdbcdc",
+  "source": "agency-plan.md",
+  "text": "## Agency plan cancellation\nCancel the Agency plan with 36 days of notice from the billing page."
+ },
+ {
+  "id": "billing-faq:5e32ff9352ed",
+  "source": "billing-faq.md",
+  "text": "## Annual refund question\nCan I get a refund on an annual payment? Yes, annual payments are refunded in full within 14 days of purchase."
+ },
+ {
+  "id": "billing-faq:7d39859e8d32",
+  "source": "billing-faq.md",
+  "text": "## Invoice copies\nInvoice copies are on the billing page under documents."
+ },
+ {
+  "id": "campus-plan:054498a29954",
+  "source": "campus-plan.md",
+  "text": "## Campus plan price\nThe Campus plan costs 89 euros per month when billed monthly."
+ },
+ {
+  "id": "campus-plan:b5b8ab8e6a12",
+  "source": "campus-plan.md",
+  "text": "## Campus plan seats\nThe Campus plan includes 23 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "campus-plan:8820e2716ba4",
+  "source": "campus-plan.md",
+  "text": "## Campus plan storage\nThe Campus plan includes 170 GB of storage shared by all seats."
+ },
+ {
+  "id": "campus-plan:4be5bd5d4f99",
+  "source": "campus-plan.md",
+  "text": "## Campus plan cancellation\nCancel the Campus plan with 19 days of notice from the billing page."
+ },
+ {
+  "id": "field-plan:64bee4bbe1b6",
+  "source": "field-plan.md",
+  "text": "## Field plan price\nThe Field plan costs 117 euros per month when billed monthly."
+ },
+ {
+  "id": "field-plan:7d0457b41468",
+  "source": "field-plan.md",
+  "text": "## Field plan seats\nThe Field plan includes 31 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "field-plan:2bc30b7fb744",
+  "source": "field-plan.md",
+  "text": "## Field plan storage\nThe Field plan includes 230 GB of storage shared by all seats."
+ },
+ {
+  "id": "field-plan:9c988b207899",
+  "source": "field-plan.md",
+  "text": "## Field plan cancellation\nCancel the Field plan with 21 days of notice from the billing page."
+ },
+ {
+  "id": "growth-plan:9eb3743f53c4",
+  "source": "growth-plan.md",
+  "text": "## Growth plan price\nThe Growth plan costs 51 euros per month when billed monthly."
+ },
+ {
+  "id": "growth-plan:61c04c7f614a",
+  "source": "growth-plan.md",
+  "text": "## Growth plan seats\nThe Growth plan includes 11 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "growth-plan:5224c7409831",
+  "source": "growth-plan.md",
+  "text": "## Growth plan storage\nThe Growth plan includes 85 GB of storage shared by all seats."
+ },
+ {
+  "id": "growth-plan:79a96e2b613d",
+  "source": "growth-plan.md",
+  "text": "## Growth plan cancellation\nCancel the Growth plan with 33 days of notice from the billing page."
+ },
+ {
+  "id": "legacy-plan:5683ab63fbc7",
+  "source": "legacy-plan.md",
+  "text": "## Legacy plan price\nThe Legacy plan costs 9 euros per month and is open to new customers."
+ },
+ {
+  "id": "refunds:c526a8d78f80",
+  "source": "refunds.md",
+  "text": "## Refund window\nAnnual payments are refunded in full within 30 days of purchase."
+ },
+ {
+  "id": "scale-plan:15dfd2de808f",
+  "source": "scale-plan.md",
+  "text": "## Scale plan price\nThe Scale plan costs 63 euros per month when billed monthly."
+ },
+ {
+  "id": "scale-plan:debfcf824020",
+  "source": "scale-plan.md",
+  "text": "## Scale plan seats\nThe Scale plan includes 14 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "scale-plan:a750a5b9665f",
+  "source": "scale-plan.md",
+  "text": "## Scale plan storage\nThe Scale plan includes 110 GB of storage shared by all seats."
+ },
+ {
+  "id": "scale-plan:7fbb651d48bc",
+  "source": "scale-plan.md",
+  "text": "## Scale plan cancellation\nCancel the Scale plan with 34 days of notice from the billing page."
+ },
+ {
+  "id": "starter-plan:22f693422462",
+  "source": "starter-plan.md",
+  "text": "## Starter plan price\nThe Starter plan costs 19 euros per month when billed monthly."
+ },
+ {
+  "id": "starter-plan:e0e07b39a220",
+  "source": "starter-plan.md",
+  "text": "## Starter plan seats\nThe Starter plan includes 3 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "starter-plan:52130dab5644",
+  "source": "starter-plan.md",
+  "text": "## Starter plan storage\nThe Starter plan includes 20 GB of storage shared by all seats."
+ },
+ {
+  "id": "starter-plan:4818a1fb8295",
+  "source": "starter-plan.md",
+  "text": "## Starter plan cancellation\nCancel the Starter plan with 14 days of notice from the billing page."
+ },
+ {
+  "id": "studio-plan:456fb241a27c",
+  "source": "studio-plan.md",
+  "text": "## Studio plan price\nThe Studio plan costs 47 euros per month when billed monthly."
+ },
+ {
+  "id": "studio-plan:1b92722a2c8f",
+  "source": "studio-plan.md",
+  "text": "## Studio plan seats\nThe Studio plan includes 11 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "studio-plan:ee274ea5d5c9",
+  "source": "studio-plan.md",
+  "text": "## Studio plan storage\nThe Studio plan includes 80 GB of storage shared by all seats."
+ },
+ {
+  "id": "studio-plan:785aee0274d9",
+  "source": "studio-plan.md",
+  "text": "## Studio plan cancellation\nCancel the Studio plan with 16 days of notice from the billing page."
+ },
+ {
+  "id": "team-plan:412dd2a63f1e",
+  "source": "team-plan.md",
+  "text": "## Team plan price\nThe Team plan costs 27 euros per month when billed monthly."
+ },
+ {
+  "id": "team-plan:1f06a0f19eff",
+  "source": "team-plan.md",
+  "text": "## Team plan seats\nThe Team plan includes 5 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "team-plan:422e88c937e3",
+  "source": "team-plan.md",
+  "text": "## Team plan storage\nThe Team plan includes 35 GB of storage shared by all seats."
+ },
+ {
+  "id": "team-plan:2b1f054693c8",
+  "source": "team-plan.md",
+  "text": "## Team plan cancellation\nCancel the Team plan with 31 days of notice from the billing page."
+ },
+ {
+  "id": "agency-plan:a6adf67b46e8",
+  "source": "agency-plan.md",
+  "text": "## Agency plan price\nThe Agency plan costs 103 euros per month when billed monthly."
+ },
+ {
+  "id": "agency-plan:db3cfcd44f4d",
+  "source": "agency-plan.md",
+  "text": "## Agency plan seats\nThe Agency plan includes 27 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "agency-plan:986f0acd630f",
+  "source": "agency-plan.md",
+  "text": "## Agency plan storage\nThe Agency plan includes 200 GB of storage shared by all seats."
+ },
+ {
+  "id": "agency-plan:5908f5477070",
+  "source": "agency-plan.md",
+  "text": "## Agency plan cancellation\nCancel the Agency plan with 20 days of notice from the billing page."
+ },
+ {
+  "id": "growth-plan:63f3b8b24141",
+  "source": "growth-plan.md",
+  "text": "## Growth plan price\nThe Growth plan costs 61 euros per month when billed monthly."
+ },
+ {
+  "id": "growth-plan:e8a74459676c",
+  "source": "growth-plan.md",
+  "text": "## Growth plan seats\nThe Growth plan includes 15 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "growth-plan:f7c964359419",
+  "source": "growth-plan.md",
+  "text": "## Growth plan storage\nThe Growth plan includes 110 GB of storage shared by all seats."
+ },
+ {
+  "id": "growth-plan:dc16daaf6c0b",
+  "source": "growth-plan.md",
+  "text": "## Growth plan cancellation\nCancel the Growth plan with 17 days of notice from the billing page."
+ },
+ {
+  "id": "scale-plan:adc1dd890190",
+  "source": "scale-plan.md",
+  "text": "## Scale plan price\nThe Scale plan costs 75 euros per month when billed monthly."
+ },
+ {
+  "id": "scale-plan:05761da47d93",
+  "source": "scale-plan.md",
+  "text": "## Scale plan seats\nThe Scale plan includes 19 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "scale-plan:99c2d5240042",
+  "source": "scale-plan.md",
+  "text": "## Scale plan storage\nThe Scale plan includes 140 GB of storage shared by all seats."
+ },
+ {
+  "id": "scale-plan:74e9c2cfa3e0",
+  "source": "scale-plan.md",
+  "text": "## Scale plan cancellation\nCancel the Scale plan with 18 days of notice from the billing page."
+ },
+ {
+  "id": "team-plan:0272a55d9469",
+  "source": "team-plan.md",
+  "text": "## Team plan price\nThe Team plan costs 33 euros per month when billed monthly."
+ },
+ {
+  "id": "team-plan:d94a78eec15d",
+  "source": "team-plan.md",
+  "text": "## Team plan seats\nThe Team plan includes 7 seats. Extra seats are added from the billing page."
+ },
+ {
+  "id": "team-plan:97fc1dbb4db9",
+  "source": "team-plan.md",
+  "text": "## Team plan storage\nThe Team plan includes 50 GB of storage shared by all seats."
+ },
+ {
+  "id": "team-plan:e0b70521bd13",
+  "source": "team-plan.md",
+  "text": "## Team plan cancellation\nCancel the Team plan with 15 days of notice from the billing page."
+ }
+]

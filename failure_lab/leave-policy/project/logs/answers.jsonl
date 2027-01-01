@@ -1,0 +1,7 @@
+{"id": "a01", "question": "How much parental leave can I take per year?", "region": "IN", "answer": "I don't know.", "verdict": "wrong", "expected": "25 parental weeks"}
+{"id": "a02", "question": "How much sick leave can I take per year?", "region": "US", "answer": "I don't know.", "verdict": "wrong", "expected": "3 sick days"}
+{"id": "a03", "question": "How much sick leave can I take per year?", "region": "DE", "answer": "You can take 11 sick days per year.", "verdict": "ok"}
+{"id": "a04", "question": "How much study leave can I take per year?", "region": "UK", "answer": "I don't know.", "verdict": "wrong", "expected": "13 study days"}
+{"id": "a05", "question": "How much bereavement leave can I take per year?", "region": "NL", "answer": "I don't know.", "verdict": "wrong", "expected": "23 bereavement days"}
+{"id": "a06", "question": "How much jury leave can I take per year?", "region": "US", "answer": "I don't know.", "verdict": "wrong", "expected": "HR says US staff get as long as the court needs"}
+{"id": "a07", "question": "How much study leave can I take per year?", "region": "FR", "answer": "You can take 21 study days per year.", "verdict": "ok"}

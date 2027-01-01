@@ -1,0 +1,17 @@
+diff --git rag/prompt.py rag/prompt.py
+index 44f7beb..7130651 100644
+--- rag/prompt.py
++++ rag/prompt.py
+@@ -8,6 +8,11 @@ Answer:"""
+ 
+ def build_prompt(question, hits, max_chars):
+     # Models attend best to text near the question, so the strongest extract goes last.
+-    ordered = list(reversed(hits))
++    kept, used = [], 0
++    for c in hits:
++        if used + len(c["text"]) + 2 > max_chars:
++            break
++        kept.append(c); used += len(c["text"]) + 2
++    ordered = list(reversed(kept))
+     context = "\n\n".join(c["text"] for c in ordered)
+     return TEMPLATE.format(context=context[:max_chars], question=question)

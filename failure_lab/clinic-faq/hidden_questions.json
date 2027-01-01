@@ -1,0 +1,142 @@
+[
+ {
+  "q": "How long should I fast before the lipid panel?",
+  "need": [
+   "Do not eat for 6 hours"
+  ],
+  "needdoc": "lipid-panel-2027"
+ },
+ {
+  "q": "When are lipid panel results ready?",
+  "need": [
+   "ready in 2 working days"
+  ],
+  "needdoc": "lipid-panel-2027"
+ },
+ {
+  "q": "What is the fee for the thyroid panel?",
+  "need": [
+   "The fee is Rs 1,350"
+  ],
+  "needdoc": "thyroid-panel-2027"
+ },
+ {
+  "q": "When are thyroid panel results ready?",
+  "need": [
+   "ready in 3 working days"
+  ],
+  "needdoc": "thyroid-panel-2027"
+ },
+ {
+  "q": "How long should I fast before the iron panel?",
+  "need": [
+   "Do not eat for 8 hours"
+  ],
+  "needdoc": "iron-panel-2027"
+ },
+ {
+  "q": "What is the fee for the iron panel?",
+  "need": [
+   "The fee is Rs 1,500"
+  ],
+  "needdoc": "iron-panel-2027"
+ },
+ {
+  "q": "When are iron panel results ready?",
+  "need": [
+   "ready in 4 working days"
+  ],
+  "needdoc": "iron-panel-2027"
+ },
+ {
+  "q": "How long should I fast before the vitamin panel?",
+  "need": [
+   "Do not eat for 9 hours"
+  ],
+  "needdoc": "vitamin-panel-2027"
+ },
+ {
+  "q": "What is the fee for the vitamin panel?",
+  "need": [
+   "The fee is Rs 1,650"
+  ],
+  "needdoc": "vitamin-panel-2027"
+ },
+ {
+  "q": "When are vitamin panel results ready?",
+  "need": [
+   "ready in 5 working days"
+  ],
+  "needdoc": "vitamin-panel-2027"
+ },
+ {
+  "q": "How long should I fast before the kidney panel?",
+  "need": [
+   "Do not eat for 10 hours"
+  ],
+  "needdoc": "kidney-panel-2027"
+ },
+ {
+  "q": "When are kidney panel results ready?",
+  "need": [
+   "ready in 6 working days"
+  ],
+  "needdoc": "kidney-panel-2027"
+ },
+ {
+  "q": "How long should I fast before the liver panel?",
+  "need": [
+   "Do not eat for 11 hours"
+  ],
+  "needdoc": "liver-panel-2027"
+ },
+ {
+  "q": "What is the fee for the liver panel?",
+  "need": [
+   "The fee is Rs 1,950"
+  ],
+  "needdoc": "liver-panel-2027"
+ },
+ {
+  "q": "How long should I fast before the allergy panel?",
+  "need": [
+   "Do not eat for 12 hours"
+  ],
+  "needdoc": "allergy-panel-2027"
+ },
+ {
+  "q": "What is the fee for the allergy panel?",
+  "need": [
+   "The fee is Rs 2,100"
+  ],
+  "needdoc": "allergy-panel-2027"
+ },
+ {
+  "q": "When are allergy panel results ready?",
+  "need": [
+   "ready in 8 working days"
+  ],
+  "needdoc": "allergy-panel-2027"
+ },
+ {
+  "q": "How long should I fast before the glucose panel?",
+  "need": [
+   "Do not eat for 13 hours"
+  ],
+  "needdoc": "glucose-panel-2027"
+ },
+ {
+  "q": "What is the fee for the glucose panel?",
+  "need": [
+   "The fee is Rs 2,250"
+  ],
+  "needdoc": "glucose-panel-2027"
+ },
+ {
+  "q": "When are glucose panel results ready?",
+  "need": [
+   "ready in 9 working days"
+  ],
+  "needdoc": "glucose-panel-2027"
+ }
+]

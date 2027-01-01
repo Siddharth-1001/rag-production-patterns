@@ -216,6 +216,12 @@ Real production failure modes, documented with root cause, reproduction, and fix
 
 ---
 
+## Failure Lab
+
+Five small, deliberately broken RAG projects to diagnose and repair, with hidden questions that check your repair. No API key needed. See [failure_lab/README.md](failure_lab/README.md).
+
+---
+
 ## Benchmarks
 
 ```bash

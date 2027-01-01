@@ -1,0 +1,13 @@
+diff --git rag/ingest.py rag/ingest.py
+index cc6553d..9b767b8 100644
+--- rag/ingest.py
++++ rag/ingest.py
+@@ -8,7 +8,7 @@ def main():
+     for path in sorted(pathlib.Path("docs").glob("*.md")):
+         parts = path.read_text().split("\n## ")
+         for n, part in enumerate(parts[1:]):
+-            chunks.append({"id": f"{path.stem}#{n}", "text": part.strip()})
++            chunks.append({"id": f"{path.stem}#{n}", "text": parts[0].strip("# \n") + "\n" + part.strip()})
+     pathlib.Path("index.json").write_text(json.dumps(chunks, indent=1))
+     print(len(chunks), "chunks")
+ 

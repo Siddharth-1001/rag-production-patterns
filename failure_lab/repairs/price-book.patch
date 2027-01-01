@@ -1,0 +1,19 @@
+diff --git rag/ingest.py rag/ingest.py
+index 30c818d..cb687c7 100644
+--- rag/ingest.py
++++ rag/ingest.py
+@@ -15,11 +15,14 @@ def main():
+     store = pathlib.Path("index.json")
+     index = {c["id"]: c for c in json.loads(store.read_text())} if store.exists() else {}
+     added = 0
++    live = set()
+     for path in sorted(pathlib.Path("docs").glob("*.md")):
+         for c in chunks_of(path):
++            live.add(c["id"])
+             if c["id"] not in index:
+                 index[c["id"]] = c
+                 added += 1
++    index = {k: v for k, v in index.items() if k in live}
+     store.write_text(json.dumps(list(index.values()), indent=1))
+     print(added, "new chunks embedded")
+ 

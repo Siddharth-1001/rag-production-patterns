@@ -1,0 +1,506 @@
+[
+ {
+  "q": "What is the bolt torque for F-101?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-101 | 6 | 22 | 5 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-102?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-102 | 7 | 24 | 6 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for K-103?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| K-103 | 8 | 26 | 7 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for T-104?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| T-104 | 9 | 28 | 8 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for W-105?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| W-105 | 10 | 30 | 9 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-107?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-107 | 12 | 34 | 11 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-108?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-108 | 13 | 36 | 12 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What do I do when E-100 shows up?",
+  "need": [
+   "restart drive 1"
+  ]
+ },
+ {
+  "q": "What do I do when F-101 shows up?",
+  "need": [
+   "replace sensor S4"
+  ]
+ },
+ {
+  "q": "What do I do when H-102 shows up?",
+  "need": [
+   "log it on sheet 20"
+  ]
+ },
+ {
+  "q": "What is the bolt torque for E-110?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-110 | 8 | 27 | 5 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-111?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-111 | 9 | 29 | 6 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-112?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-112 | 10 | 31 | 7 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for K-113?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| K-113 | 11 | 33 | 8 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for T-114?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| T-114 | 12 | 35 | 9 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for W-115?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| W-115 | 13 | 37 | 10 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for E-116?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-116 | 14 | 39 | 11 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-117?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-117 | 15 | 41 | 12 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-118?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-118 | 16 | 43 | 13 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What do I do when F-111 shows up?",
+  "need": [
+   "replace sensor S5"
+  ]
+ },
+ {
+  "q": "What do I do when H-112 shows up?",
+  "need": [
+   "log it on sheet 21"
+  ]
+ },
+ {
+  "q": "What is the bolt torque for E-120?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-120 | 11 | 34 | 6 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-121?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-121 | 12 | 36 | 7 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-122?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-122 | 13 | 38 | 8 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for K-123?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| K-123 | 14 | 40 | 9 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for T-124?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| T-124 | 15 | 42 | 10 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for W-125?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| W-125 | 16 | 44 | 11 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for E-126?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-126 | 17 | 46 | 12 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-127?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-127 | 18 | 48 | 13 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What do I do when E-120 shows up?",
+  "need": [
+   "restart drive 3"
+  ]
+ },
+ {
+  "q": "What do I do when F-121 shows up?",
+  "need": [
+   "replace sensor S6"
+  ]
+ },
+ {
+  "q": "What do I do when H-122 shows up?",
+  "need": [
+   "log it on sheet 22"
+  ]
+ },
+ {
+  "q": "What is the bolt torque for E-130?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-130 | 14 | 41 | 7 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-131?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-131 | 15 | 43 | 8 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-132?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-132 | 16 | 45 | 9 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for K-133?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| K-133 | 17 | 47 | 10 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for T-134?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| T-134 | 18 | 49 | 11 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for W-135?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| W-135 | 19 | 51 | 12 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for E-136?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-136 | 20 | 53 | 13 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-137?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-137 | 21 | 55 | 14 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-138?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-138 | 22 | 57 | 15 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What do I do when E-130 shows up?",
+  "need": [
+   "restart drive 4"
+  ]
+ },
+ {
+  "q": "What do I do when H-132 shows up?",
+  "need": [
+   "log it on sheet 23"
+  ]
+ },
+ {
+  "q": "What is the bolt torque for E-140?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-140 | 17 | 48 | 8 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-141?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-141 | 18 | 50 | 9 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-142?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-142 | 19 | 52 | 10 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for K-143?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| K-143 | 20 | 54 | 11 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for T-144?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| T-144 | 21 | 56 | 12 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for W-145?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| W-145 | 22 | 58 | 13 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for E-146?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-146 | 23 | 60 | 14 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-147?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-147 | 24 | 62 | 15 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-148?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-148 | 25 | 64 | 16 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What do I do when E-140 shows up?",
+  "need": [
+   "restart drive 5"
+  ]
+ },
+ {
+  "q": "What do I do when F-141 shows up?",
+  "need": [
+   "replace sensor S8"
+  ]
+ },
+ {
+  "q": "What do I do when H-142 shows up?",
+  "need": [
+   "log it on sheet 24"
+  ]
+ },
+ {
+  "q": "What is the bolt torque for E-150?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-150 | 20 | 55 | 9 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-151?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-151 | 21 | 57 | 10 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-152?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-152 | 22 | 59 | 11 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for K-153?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| K-153 | 23 | 61 | 12 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for T-154?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| T-154 | 24 | 63 | 13 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for W-155?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| W-155 | 25 | 65 | 14 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for E-156?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| E-156 | 26 | 67 | 15 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for F-157?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| F-157 | 27 | 69 | 16 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What is the bolt torque for H-158?",
+  "need": [
+   "| Code | Cool-down (minutes) | Max restart temperature (C) | Bolt torque (Nm) |",
+   "| H-158 | 28 | 71 | 17 |"
+  ],
+  "order": true
+ },
+ {
+  "q": "What do I do when E-150 shows up?",
+  "need": [
+   "restart drive 6"
+  ]
+ },
+ {
+  "q": "What do I do when F-151 shows up?",
+  "need": [
+   "replace sensor S9"
+  ]
+ },
+ {
+  "q": "What do I do when H-152 shows up?",
+  "need": [
+   "log it on sheet 25"
+  ]
+ }
+]
