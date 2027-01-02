@@ -1,0 +1,32 @@
+diff --git rag/ingest.py rag/ingest.py
+index 4d4e352..4d324f6 100644
+--- rag/ingest.py
++++ rag/ingest.py
+@@ -5,10 +5,13 @@ import pathlib
+ 
+ def split(text, size):
+     out, buf = [], ""
++    lines = text.splitlines(keepends=True)
++    h = next(i for i, l in enumerate(lines) if l.startswith("|"))
++    head = "".join(lines[h:h + 2])
+     for line in text.splitlines(keepends=True):
+         if buf and len(buf) + len(line) > size:
+             out.append(buf.strip())
+-            buf = ""
++            buf = head if line.startswith("|") else ""
+         buf += line
+     return out + [buf.strip()]
+ 
+diff --git rag/pipeline.py rag/pipeline.py
+index 4471e09..c25822d 100644
+--- rag/pipeline.py
++++ rag/pipeline.py
+@@ -23,7 +23,7 @@ def clean_query(text):
+ 
+ def run(question, region=None):
+     cfg = json.load(open("config.json"))
+-    ranked = rank(question, json.load(open("index.json")), index_tokens, clean_query)
++    ranked = rank(question, json.load(open("index.json")), index_tokens)
+     hits = [c for _, c in ranked[: cfg["top_k"]]]
+     context = "\n\n".join(c["text"] for c in hits)
+     return {

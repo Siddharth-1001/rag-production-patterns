@@ -1,0 +1,7 @@
+{"id": "a01", "question": "What do I do when E-110 shows up?", "answer": "Clear the infeed and restart drive 1.", "verdict": "wrong", "expected": "Clear the infeed and restart drive 2"}
+{"id": "a02", "question": "What is the bolt torque for E-106?", "answer": "The torque is 32.", "verdict": "wrong", "expected": "10 Nm"}
+{"id": "a03", "question": "What is the bolt torque for H-128?", "answer": "The torque is 50 Nm.", "verdict": "wrong", "expected": "14 Nm"}
+{"id": "a04", "question": "What is the bolt torque for E-100?", "answer": "The bolt torque is 4 Nm.", "verdict": "ok"}
+{"id": "a05", "question": "What do I do when F-131 shows up?", "answer": "I can't find that code.", "verdict": "wrong", "expected": "Replace sensor S7"}
+{"id": "a06", "question": "What is the grease type for the oven chain?", "answer": "Use standard white grease.", "verdict": "wrong", "expected": "Maintenance says food-grade H1 grease"}
+{"id": "a07", "question": "How often is the mixer cleaned?", "answer": "At the end of every shift.", "verdict": "ok"}

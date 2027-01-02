@@ -1,0 +1,217 @@
+[
+ {
+  "q": "How many seats does the Starter plan include?",
+  "need": [
+   "The Starter plan includes 3 seats"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How much storage comes with the Starter plan?",
+  "need": [
+   "The Starter plan includes 20 GB"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How many days of notice to cancel the Starter plan?",
+  "need": [
+   "the Starter plan with 14 days of notice"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How many seats does the Team plan include?",
+  "need": [
+   "The Team plan includes 7 seats"
+  ],
+  "forbid": [
+   "The Team plan includes 5 seats"
+  ]
+ },
+ {
+  "q": "How much storage comes with the Team plan?",
+  "need": [
+   "The Team plan includes 50 GB"
+  ],
+  "forbid": [
+   "The Team plan includes 35 GB"
+  ]
+ },
+ {
+  "q": "How many days of notice to cancel the Team plan?",
+  "need": [
+   "the Team plan with 15 days of notice"
+  ],
+  "forbid": [
+   "the Team plan with 31 days of notice"
+  ]
+ },
+ {
+  "q": "How much is the Studio plan per month?",
+  "need": [
+   "The Studio plan costs 47 euros per month"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How much storage comes with the Studio plan?",
+  "need": [
+   "The Studio plan includes 80 GB"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How many days of notice to cancel the Studio plan?",
+  "need": [
+   "the Studio plan with 16 days of notice"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How much is the Growth plan per month?",
+  "need": [
+   "The Growth plan costs 61 euros per month"
+  ],
+  "forbid": [
+   "The Growth plan costs 51 euros per month"
+  ]
+ },
+ {
+  "q": "How much storage comes with the Growth plan?",
+  "need": [
+   "The Growth plan includes 110 GB"
+  ],
+  "forbid": [
+   "The Growth plan includes 85 GB"
+  ]
+ },
+ {
+  "q": "How many days of notice to cancel the Growth plan?",
+  "need": [
+   "the Growth plan with 17 days of notice"
+  ],
+  "forbid": [
+   "the Growth plan with 33 days of notice"
+  ]
+ },
+ {
+  "q": "How much is the Scale plan per month?",
+  "need": [
+   "The Scale plan costs 75 euros per month"
+  ],
+  "forbid": [
+   "The Scale plan costs 63 euros per month"
+  ]
+ },
+ {
+  "q": "How many seats does the Scale plan include?",
+  "need": [
+   "The Scale plan includes 19 seats"
+  ],
+  "forbid": [
+   "The Scale plan includes 14 seats"
+  ]
+ },
+ {
+  "q": "How many days of notice to cancel the Scale plan?",
+  "need": [
+   "the Scale plan with 18 days of notice"
+  ],
+  "forbid": [
+   "the Scale plan with 34 days of notice"
+  ]
+ },
+ {
+  "q": "How much is the Campus plan per month?",
+  "need": [
+   "The Campus plan costs 89 euros per month"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How many seats does the Campus plan include?",
+  "need": [
+   "The Campus plan includes 23 seats"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How much storage comes with the Campus plan?",
+  "need": [
+   "The Campus plan includes 170 GB"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How many days of notice to cancel the Campus plan?",
+  "need": [
+   "the Campus plan with 19 days of notice"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How much is the Agency plan per month?",
+  "need": [
+   "The Agency plan costs 103 euros per month"
+  ],
+  "forbid": [
+   "The Agency plan costs 87 euros per month"
+  ]
+ },
+ {
+  "q": "How many seats does the Agency plan include?",
+  "need": [
+   "The Agency plan includes 27 seats"
+  ],
+  "forbid": [
+   "The Agency plan includes 20 seats"
+  ]
+ },
+ {
+  "q": "How much storage comes with the Agency plan?",
+  "need": [
+   "The Agency plan includes 200 GB"
+  ],
+  "forbid": [
+   "The Agency plan includes 160 GB"
+  ]
+ },
+ {
+  "q": "How many days of notice to cancel the Agency plan?",
+  "need": [
+   "the Agency plan with 20 days of notice"
+  ],
+  "forbid": [
+   "the Agency plan with 36 days of notice"
+  ]
+ },
+ {
+  "q": "How much is the Field plan per month?",
+  "need": [
+   "The Field plan costs 117 euros per month"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How many seats does the Field plan include?",
+  "need": [
+   "The Field plan includes 31 seats"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How much storage comes with the Field plan?",
+  "need": [
+   "The Field plan includes 230 GB"
+  ],
+  "forbid": []
+ },
+ {
+  "q": "How many days of notice to cancel the Field plan?",
+  "need": [
+   "the Field plan with 21 days of notice"
+  ],
+  "forbid": []
+ }
+]

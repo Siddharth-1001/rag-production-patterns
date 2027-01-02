@@ -7,6 +7,11 @@ Each entry under `[Unreleased]` is moved to a versioned section on release.
 
 ---
 
+## [Unreleased]
+
+### Added
+- `failure_lab/`: five broken RAG projects with hidden questions, working repairs and a measured comparison of a diagnosis skill against a plain request
+
 ## [1.1.0] — 2026-04-06
 
 ### Added

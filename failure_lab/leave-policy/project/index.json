@@ -1,0 +1,182 @@
+[
+ {
+  "id": "de-bereavement-leave",
+  "region": "DE",
+  "text": "# Bereavement leave\n\nStaff can take 15 bereavement days of bereavement leave per year in the DE entity. Ask your manager before you book bereavement leave."
+ },
+ {
+  "id": "de-moving-leave",
+  "region": "DE",
+  "text": "# Moving leave\n\nStaff can take 21 moving days of moving leave per year in the DE entity. Ask your manager before you book moving leave."
+ },
+ {
+  "id": "de-parental-leave",
+  "region": "DE",
+  "text": "# Parental leave\n\nStaff can take 13 parental weeks of parental leave per year in the DE entity. Ask your manager before you book parental leave."
+ },
+ {
+  "id": "de-sick-leave",
+  "region": "DE",
+  "text": "# Sick leave\n\nStaff can take 11 sick days of sick leave per year in the DE entity. Ask your manager before you book sick leave."
+ },
+ {
+  "id": "de-study-leave",
+  "region": "DE",
+  "text": "# Study leave\n\nStaff can take 17 study days of study leave per year in the DE entity. Ask your manager before you book study leave."
+ },
+ {
+  "id": "de-volunteer-leave",
+  "region": "DE",
+  "text": "# Volunteer leave\n\nStaff can take 19 volunteer days of volunteer leave per year in the DE entity. Ask your manager before you book volunteer leave."
+ },
+ {
+  "id": "fr-bereavement-leave",
+  "region": "FR",
+  "text": "# Bereavement leave\n\nStaff can take 19 bereavement days of bereavement leave per year in the FR entity. Ask your manager before you book bereavement leave."
+ },
+ {
+  "id": "fr-moving-leave",
+  "region": "FR",
+  "text": "# Moving leave\n\nStaff can take 25 moving days of moving leave per year in the FR entity. Ask your manager before you book moving leave."
+ },
+ {
+  "id": "fr-parental-leave",
+  "region": "FR",
+  "text": "# Parental leave\n\nStaff can take 17 parental weeks of parental leave per year in the FR entity. Ask your manager before you book parental leave."
+ },
+ {
+  "id": "fr-sick-leave",
+  "region": "FR",
+  "text": "# Sick leave\n\nStaff can take 15 sick days of sick leave per year in the FR entity. Ask your manager before you book sick leave."
+ },
+ {
+  "id": "fr-study-leave",
+  "region": "FR",
+  "text": "# Study leave\n\nStaff can take 21 study days of study leave per year in the FR entity. Ask your manager before you book study leave."
+ },
+ {
+  "id": "fr-volunteer-leave",
+  "region": "FR",
+  "text": "# Volunteer leave\n\nStaff can take 23 volunteer days of volunteer leave per year in the FR entity. Ask your manager before you book volunteer leave."
+ },
+ {
+  "id": "in-bereavement-leave",
+  "region": "IN",
+  "text": "# Bereavement leave\n\nStaff can take 27 bereavement days of bereavement leave per year in the IN entity. Ask your manager before you book bereavement leave."
+ },
+ {
+  "id": "in-moving-leave",
+  "region": "IN",
+  "text": "# Moving leave\n\nStaff can take 33 moving days of moving leave per year in the IN entity. Ask your manager before you book moving leave."
+ },
+ {
+  "id": "in-parental-leave",
+  "region": "India",
+  "text": "# Parental leave\n\nStaff can take 25 parental weeks of parental leave per year in the IN entity. Ask your manager before you book parental leave."
+ },
+ {
+  "id": "in-sick-leave",
+  "region": "IN",
+  "text": "# Sick leave\n\nStaff can take 23 sick days of sick leave per year in the IN entity. Ask your manager before you book sick leave."
+ },
+ {
+  "id": "in-study-leave",
+  "region": "IN",
+  "text": "# Study leave\n\nStaff can take 29 study days of study leave per year in the IN entity. Ask your manager before you book study leave."
+ },
+ {
+  "id": "in-volunteer-leave",
+  "region": "India",
+  "text": "# Volunteer leave\n\nStaff can take 31 volunteer days of volunteer leave per year in the IN entity. Ask your manager before you book volunteer leave."
+ },
+ {
+  "id": "nl-bereavement-leave",
+  "region": "Netherlands",
+  "text": "# Bereavement leave\n\nStaff can take 23 bereavement days of bereavement leave per year in the NL entity. Ask your manager before you book bereavement leave."
+ },
+ {
+  "id": "nl-moving-leave",
+  "region": "NL",
+  "text": "# Moving leave\n\nStaff can take 29 moving days of moving leave per year in the NL entity. Ask your manager before you book moving leave."
+ },
+ {
+  "id": "nl-parental-leave",
+  "region": "NL",
+  "text": "# Parental leave\n\nStaff can take 21 parental weeks of parental leave per year in the NL entity. Ask your manager before you book parental leave."
+ },
+ {
+  "id": "nl-sick-leave",
+  "region": "NL",
+  "text": "# Sick leave\n\nStaff can take 19 sick days of sick leave per year in the NL entity. Ask your manager before you book sick leave."
+ },
+ {
+  "id": "nl-study-leave",
+  "region": "NL",
+  "text": "# Study leave\n\nStaff can take 25 study days of study leave per year in the NL entity. Ask your manager before you book study leave."
+ },
+ {
+  "id": "nl-volunteer-leave",
+  "region": "NL",
+  "text": "# Volunteer leave\n\nStaff can take 27 volunteer days of volunteer leave per year in the NL entity. Ask your manager before you book volunteer leave."
+ },
+ {
+  "id": "uk-bereavement-leave",
+  "region": "UK",
+  "text": "# Bereavement leave\n\nStaff can take 11 bereavement days of bereavement leave per year in the UK entity. The bereavement leave policy covers full-time staff, and bereavement leave is paid at the normal rate. Ask your manager before you book bereavement leave."
+ },
+ {
+  "id": "uk-moving-leave",
+  "region": "UK",
+  "text": "# Moving leave\n\nStaff can take 17 moving days of moving leave per year in the UK entity. The moving leave policy covers full-time staff, and moving leave is paid at the normal rate. Ask your manager before you book moving leave."
+ },
+ {
+  "id": "uk-parental-leave",
+  "region": "UK",
+  "text": "# Parental leave\n\nStaff can take 9 parental weeks of parental leave per year in the UK entity. The parental leave policy covers full-time staff, and parental leave is paid at the normal rate. Ask your manager before you book parental leave."
+ },
+ {
+  "id": "uk-sick-leave",
+  "region": "UK",
+  "text": "# Sick leave\n\nStaff can take 7 sick days of sick leave per year in the UK entity. The sick leave policy covers full-time staff, and sick leave is paid at the normal rate. Ask your manager before you book sick leave."
+ },
+ {
+  "id": "uk-study-leave",
+  "region": "UK",
+  "text": "# Study leave\n\nStaff can take 13 study days of study leave per year in the UK entity. The study leave policy covers full-time staff, and study leave is paid at the normal rate. Ask your manager before you book study leave."
+ },
+ {
+  "id": "uk-volunteer-leave",
+  "region": "UK",
+  "text": "# Volunteer leave\n\nStaff can take 15 volunteer days of volunteer leave per year in the UK entity. The volunteer leave policy covers full-time staff, and volunteer leave is paid at the normal rate. Ask your manager before you book volunteer leave."
+ },
+ {
+  "id": "us-bereavement-leave",
+  "region": "US",
+  "text": "# Bereavement leave\n\nStaff can take 7 bereavement days of bereavement leave per year in the US entity. The bereavement leave policy covers full-time staff, and bereavement leave is paid at the normal rate. Ask your manager before you book bereavement leave."
+ },
+ {
+  "id": "us-moving-leave",
+  "region": "US",
+  "text": "# Moving leave\n\nStaff can take 13 moving days of moving leave per year in the US entity. The moving leave policy covers full-time staff, and moving leave is paid at the normal rate. Ask your manager before you book moving leave."
+ },
+ {
+  "id": "us-parental-leave",
+  "region": "US",
+  "text": "# Parental leave\n\nStaff can take 5 parental weeks of parental leave per year in the US entity. The parental leave policy covers full-time staff, and parental leave is paid at the normal rate. Ask your manager before you book parental leave."
+ },
+ {
+  "id": "us-sick-leave",
+  "region": "US",
+  "text": "# Sick leave\n\nStaff can take 3 sick days of sick leave per year in the US entity. The sick leave policy covers full-time staff, and sick leave is paid at the normal rate. Ask your manager before you book sick leave."
+ },
+ {
+  "id": "us-study-leave",
+  "region": "US",
+  "text": "# Study leave\n\nStaff can take 9 study days of study leave per year in the US entity. The study leave policy covers full-time staff, and study leave is paid at the normal rate. Ask your manager before you book study leave."
+ },
+ {
+  "id": "us-volunteer-leave",
+  "region": "US",
+  "text": "# Volunteer leave\n\nStaff can take 11 volunteer days of volunteer leave per year in the US entity. The volunteer leave policy covers full-time staff, and volunteer leave is paid at the normal rate. Ask your manager before you book volunteer leave."
+ }
+]

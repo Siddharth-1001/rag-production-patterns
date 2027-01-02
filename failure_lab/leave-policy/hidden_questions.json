@@ -1,0 +1,242 @@
+[
+ {
+  "q": "How much parental leave can I take per year?",
+  "region": "US",
+  "need": [
+   "5 parental weeks of parental leave per year in the US entity"
+  ],
+  "only_region": "US"
+ },
+ {
+  "q": "How much bereavement leave can I take per year?",
+  "region": "US",
+  "need": [
+   "7 bereavement days of bereavement leave per year in the US entity"
+  ],
+  "only_region": "US"
+ },
+ {
+  "q": "How much study leave can I take per year?",
+  "region": "US",
+  "need": [
+   "9 study days of study leave per year in the US entity"
+  ],
+  "only_region": "US"
+ },
+ {
+  "q": "How much volunteer leave can I take per year?",
+  "region": "US",
+  "need": [
+   "11 volunteer days of volunteer leave per year in the US entity"
+  ],
+  "only_region": "US"
+ },
+ {
+  "q": "How much moving leave can I take per year?",
+  "region": "US",
+  "need": [
+   "13 moving days of moving leave per year in the US entity"
+  ],
+  "only_region": "US"
+ },
+ {
+  "q": "How much sick leave can I take per year?",
+  "region": "UK",
+  "need": [
+   "7 sick days of sick leave per year in the UK entity"
+  ],
+  "only_region": "UK"
+ },
+ {
+  "q": "How much parental leave can I take per year?",
+  "region": "UK",
+  "need": [
+   "9 parental weeks of parental leave per year in the UK entity"
+  ],
+  "only_region": "UK"
+ },
+ {
+  "q": "How much bereavement leave can I take per year?",
+  "region": "UK",
+  "need": [
+   "11 bereavement days of bereavement leave per year in the UK entity"
+  ],
+  "only_region": "UK"
+ },
+ {
+  "q": "How much volunteer leave can I take per year?",
+  "region": "UK",
+  "need": [
+   "15 volunteer days of volunteer leave per year in the UK entity"
+  ],
+  "only_region": "UK"
+ },
+ {
+  "q": "How much moving leave can I take per year?",
+  "region": "UK",
+  "need": [
+   "17 moving days of moving leave per year in the UK entity"
+  ],
+  "only_region": "UK"
+ },
+ {
+  "q": "How much parental leave can I take per year?",
+  "region": "DE",
+  "need": [
+   "13 parental weeks of parental leave per year in the DE entity"
+  ],
+  "only_region": "DE"
+ },
+ {
+  "q": "How much bereavement leave can I take per year?",
+  "region": "DE",
+  "need": [
+   "15 bereavement days of bereavement leave per year in the DE entity"
+  ],
+  "only_region": "DE"
+ },
+ {
+  "q": "How much study leave can I take per year?",
+  "region": "DE",
+  "need": [
+   "17 study days of study leave per year in the DE entity"
+  ],
+  "only_region": "DE"
+ },
+ {
+  "q": "How much volunteer leave can I take per year?",
+  "region": "DE",
+  "need": [
+   "19 volunteer days of volunteer leave per year in the DE entity"
+  ],
+  "only_region": "DE"
+ },
+ {
+  "q": "How much moving leave can I take per year?",
+  "region": "DE",
+  "need": [
+   "21 moving days of moving leave per year in the DE entity"
+  ],
+  "only_region": "DE"
+ },
+ {
+  "q": "How much sick leave can I take per year?",
+  "region": "FR",
+  "need": [
+   "15 sick days of sick leave per year in the FR entity"
+  ],
+  "only_region": "FR"
+ },
+ {
+  "q": "How much parental leave can I take per year?",
+  "region": "FR",
+  "need": [
+   "17 parental weeks of parental leave per year in the FR entity"
+  ],
+  "only_region": "FR"
+ },
+ {
+  "q": "How much bereavement leave can I take per year?",
+  "region": "FR",
+  "need": [
+   "19 bereavement days of bereavement leave per year in the FR entity"
+  ],
+  "only_region": "FR"
+ },
+ {
+  "q": "How much volunteer leave can I take per year?",
+  "region": "FR",
+  "need": [
+   "23 volunteer days of volunteer leave per year in the FR entity"
+  ],
+  "only_region": "FR"
+ },
+ {
+  "q": "How much moving leave can I take per year?",
+  "region": "FR",
+  "need": [
+   "25 moving days of moving leave per year in the FR entity"
+  ],
+  "only_region": "FR"
+ },
+ {
+  "q": "How much sick leave can I take per year?",
+  "region": "NL",
+  "need": [
+   "19 sick days of sick leave per year in the NL entity"
+  ],
+  "only_region": "NL"
+ },
+ {
+  "q": "How much parental leave can I take per year?",
+  "region": "NL",
+  "need": [
+   "21 parental weeks of parental leave per year in the NL entity"
+  ],
+  "only_region": "NL"
+ },
+ {
+  "q": "How much study leave can I take per year?",
+  "region": "NL",
+  "need": [
+   "25 study days of study leave per year in the NL entity"
+  ],
+  "only_region": "NL"
+ },
+ {
+  "q": "How much volunteer leave can I take per year?",
+  "region": "NL",
+  "need": [
+   "27 volunteer days of volunteer leave per year in the NL entity"
+  ],
+  "only_region": "NL"
+ },
+ {
+  "q": "How much moving leave can I take per year?",
+  "region": "NL",
+  "need": [
+   "29 moving days of moving leave per year in the NL entity"
+  ],
+  "only_region": "NL"
+ },
+ {
+  "q": "How much sick leave can I take per year?",
+  "region": "IN",
+  "need": [
+   "23 sick days of sick leave per year in the IN entity"
+  ],
+  "only_region": "IN"
+ },
+ {
+  "q": "How much bereavement leave can I take per year?",
+  "region": "IN",
+  "need": [
+   "27 bereavement days of bereavement leave per year in the IN entity"
+  ],
+  "only_region": "IN"
+ },
+ {
+  "q": "How much study leave can I take per year?",
+  "region": "IN",
+  "need": [
+   "29 study days of study leave per year in the IN entity"
+  ],
+  "only_region": "IN"
+ },
+ {
+  "q": "How much volunteer leave can I take per year?",
+  "region": "IN",
+  "need": [
+   "31 volunteer days of volunteer leave per year in the IN entity"
+  ],
+  "only_region": "IN"
+ },
+ {
+  "q": "How much moving leave can I take per year?",
+  "region": "IN",
+  "need": [
+   "33 moving days of moving leave per year in the IN entity"
+  ],
+  "only_region": "IN"
+ }
+]
