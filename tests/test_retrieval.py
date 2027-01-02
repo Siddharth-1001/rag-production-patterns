@@ -17,7 +17,6 @@ from src.retrieval.bm25 import BM25Index, _tokenize
 from src.retrieval.reranker import HybridRetriever, reciprocal_rank_fusion
 from src.retrieval.vector_store import ChromaVectorStore, FAISSVectorStore
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -284,9 +283,7 @@ class TestHybridRetriever:
         def embed_fn(query: str) -> list[float]:
             return QUERY_EMBEDDING
 
-        def rerank_fn(
-            query: str, chunks: list[Chunk]
-        ) -> list[tuple[Chunk, float]]:
+        def rerank_fn(query: str, chunks: list[Chunk]) -> list[tuple[Chunk, float]]:
             return [(c, 1.0 / (i + 1)) for i, c in enumerate(chunks)]
 
         return HybridRetriever(

@@ -10,15 +10,12 @@ interchangeable in the retrieval pipeline.
 
 from __future__ import annotations
 
-import os
-import uuid
 from abc import ABC, abstractmethod
 from typing import Any
 
 import numpy as np
 
 from src.base import Chunk
-
 
 # ---------------------------------------------------------------------------
 # Abstract interface
@@ -93,7 +90,9 @@ class ChromaVectorStore(VectorStore):
         try:
             import chromadb
         except ImportError as exc:
-            raise ImportError("chromadb package required for ChromaVectorStore") from exc
+            raise ImportError(
+                "chromadb package required for ChromaVectorStore"
+            ) from exc
 
         if persist_directory:
             self._client = chromadb.PersistentClient(path=persist_directory)
@@ -161,7 +160,7 @@ class ChromaVectorStore(VectorStore):
         output: list[tuple[Chunk, float]] = []
         if results["ids"] and results["ids"][0]:
             for chunk_id, distance in zip(
-                results["ids"][0], results["distances"][0]
+                results["ids"][0], results["distances"][0], strict=True
             ):
                 if chunk_id in self._chunks:
                     # Convert L2 distance to a similarity-like score [0,1]
@@ -173,9 +172,7 @@ class ChromaVectorStore(VectorStore):
     def reset(self) -> None:
         """Delete and recreate the ChromaDB collection."""
         self._client.delete_collection(self._collection_name)
-        self._collection = self._client.get_or_create_collection(
-            self._collection_name
-        )
+        self._collection = self._client.get_or_create_collection(self._collection_name)
         self._chunks.clear()
 
 
@@ -206,7 +203,9 @@ class FAISSVectorStore(VectorStore):
         try:
             import faiss  # noqa: F401
         except ImportError as exc:
-            raise ImportError("faiss-cpu package required for FAISSVectorStore") from exc
+            raise ImportError(
+                "faiss-cpu package required for FAISSVectorStore"
+            ) from exc
 
         self._dimension = dimension
         self._index: Any = None
@@ -270,7 +269,7 @@ class FAISSVectorStore(VectorStore):
         distances, indices = self._index.search(query_vec, k)
 
         output: list[tuple[Chunk, float]] = []
-        for idx, dist in zip(indices[0], distances[0]):
+        for idx, dist in zip(indices[0], distances[0], strict=True):
             if 0 <= idx < len(self._chunks):
                 score = 1.0 / (1.0 + float(dist))
                 output.append((self._chunks[idx], score))

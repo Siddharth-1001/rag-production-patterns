@@ -11,25 +11,23 @@ Covers:
 
 from __future__ import annotations
 
-import tempfile
 from pathlib import Path
 
 import pytest
 
 from src.document_loader import Document, DocumentLoader, _strip_html, _strip_markdown
 
-
 # ---------------------------------------------------------------------------
 # Fixtures
 # ---------------------------------------------------------------------------
 
 
-@pytest.fixture()
+@pytest.fixture
 def tmp_dir(tmp_path: Path) -> Path:
     return tmp_path
 
 
-@pytest.fixture()
+@pytest.fixture
 def loader() -> DocumentLoader:
     return DocumentLoader()
 
@@ -66,7 +64,9 @@ class TestTXTLoading:
         assert doc.text == "Hello, production RAG."
         assert doc.metadata["format"] == "txt"
 
-    def test_doc_id_defaults_to_path(self, loader: DocumentLoader, tmp_dir: Path) -> None:
+    def test_doc_id_defaults_to_path(
+        self, loader: DocumentLoader, tmp_dir: Path
+    ) -> None:
         f = tmp_dir / "sample.txt"
         f.write_text("content")
         doc = loader.load_file(f)
@@ -78,7 +78,9 @@ class TestTXTLoading:
         doc = loader.load_file(f, doc_id="custom-id")
         assert doc.doc_id == "custom-id"
 
-    def test_metadata_contains_path(self, loader: DocumentLoader, tmp_dir: Path) -> None:
+    def test_metadata_contains_path(
+        self, loader: DocumentLoader, tmp_dir: Path
+    ) -> None:
         f = tmp_dir / "file.txt"
         f.write_text("content")
         doc = loader.load_file(f)
@@ -99,7 +101,9 @@ class TestMarkdownLoading:
         assert "Title" in doc.text
         assert "Some text here" in doc.text
 
-    def test_strips_heading_markers(self, loader: DocumentLoader, tmp_dir: Path) -> None:
+    def test_strips_heading_markers(
+        self, loader: DocumentLoader, tmp_dir: Path
+    ) -> None:
         f = tmp_dir / "doc.md"
         f.write_text("# Section One\n\nContent here.")
         doc = loader.load_file(f)
@@ -175,7 +179,9 @@ class TestErrorCases:
         with pytest.raises(ValueError, match="Unsupported"):
             loader.load_file(f)
 
-    def test_not_a_directory_raises(self, loader: DocumentLoader, tmp_dir: Path) -> None:
+    def test_not_a_directory_raises(
+        self, loader: DocumentLoader, tmp_dir: Path
+    ) -> None:
         f = tmp_dir / "file.txt"
         f.write_text("content")
         with pytest.raises(NotADirectoryError):

@@ -11,6 +11,12 @@ Each entry under `[Unreleased]` is moved to a versioned section on release.
 
 ### Added
 - `failure_lab/`: five broken RAG projects with hidden questions, working repairs and a measured comparison of a diagnosis skill against a plain request
+- Tests for the end-to-end pipeline and the RAGAS harness
+
+### Fixed
+- CI now watches `master`, the default branch. It watched `main` before, so it never ran
+- `RAGASHarness.evaluate` crashed while averaging scores, because the result also holds text columns
+- A fresh install could not import `ragas`, because the newest `pyarrow` needs a newer `numpy` than `ragas` 0.1 allows
 
 ## [1.1.0] — 2026-04-06
 

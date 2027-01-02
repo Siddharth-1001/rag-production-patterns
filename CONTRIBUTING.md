@@ -19,9 +19,9 @@ Thank you for considering a contribution! This project thrives on community know
 
 1. **Open an issue first** — describe what you want to change and why
 2. **Fork and clone** the repository
-3. **Create a branch** from `main` using conventional naming: `feat/...`, `fix/...`, `docs/...`
+3. **Create a branch** from `master` using conventional naming: `feat/...`, `fix/...`, `docs/...`
 4. **Make your changes** with tests
-5. **Open a PR** against `main`
+5. **Open a PR** against `master`
 
 ---
 
@@ -81,7 +81,7 @@ test: add regression test for FC-009
 
 ### PR Checklist
 
-- [ ] Branch is up-to-date with `main`
+- [ ] Branch is up-to-date with `master`
 - [ ] All tests pass (`pytest tests/ -v`)
 - [ ] Linters pass (`ruff check src/ tests/` and `black --check src/ tests/`)
 - [ ] New code has type annotations

@@ -7,7 +7,6 @@ well-documented failure mode: it severs semantic units mid-sentence.
 See failure_catalog/001_chunk_boundary_hallucination.md for the root cause.
 """
 
-import re
 from typing import Any
 
 import tiktoken
@@ -51,9 +50,7 @@ class FixedChunker(BaseChunker):
         if overlap < 0:
             raise ValueError(f"overlap must be >= 0, got {overlap}")
         if overlap >= chunk_size:
-            raise ValueError(
-                f"overlap ({overlap}) must be < chunk_size ({chunk_size})"
-            )
+            raise ValueError(f"overlap ({overlap}) must be < chunk_size ({chunk_size})")
 
         self.chunk_size = chunk_size
         self.overlap = overlap

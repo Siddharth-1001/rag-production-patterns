@@ -11,9 +11,7 @@ See failure_catalog/002_bm25_cold_start.md.
 
 from __future__ import annotations
 
-import re
 import string
-from typing import Any
 
 from rank_bm25 import BM25Okapi
 
@@ -105,6 +103,6 @@ class BM25Index:
         scores: list[float] = self._bm25.get_scores(tokens).tolist()
 
         ranked = sorted(
-            zip(self._chunks, scores), key=lambda x: x[1], reverse=True
+            zip(self._chunks, scores, strict=True), key=lambda x: x[1], reverse=True
         )
         return [(chunk, score) for chunk, score in ranked[:top_k] if score > 0]

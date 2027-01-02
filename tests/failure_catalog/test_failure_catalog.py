@@ -19,7 +19,6 @@ from src.chunking.semantic import SemanticChunker
 from src.retrieval.bm25 import BM25Index
 from src.retrieval.vector_store import FAISSVectorStore
 
-
 # ---------------------------------------------------------------------------
 # FC-001: Chunk Boundary Hallucination
 # ---------------------------------------------------------------------------
@@ -29,7 +28,7 @@ class TestFC001ChunkBoundaryHallucination:
     """Fixed chunker should not sever sentences mid-word with reasonable overlap."""
 
     def test_overlap_reduces_boundary_cuts(self) -> None:
-        """With overlap=64, consecutive chunks share tokens — boundary context preserved."""
+        """With overlap, each chunk starts with text from the end of the last one."""
         text = (
             "The Transformer architecture was introduced in the paper "
             "'Attention Is All You Need' published in 2017 by Vaswani et al. "
@@ -38,15 +37,8 @@ class TestFC001ChunkBoundaryHallucination:
         chunker = FixedChunker(chunk_size=30, overlap=10)
         chunks = chunker.chunk(text, doc_id="test")
 
-        # With overlap, consecutive chunks should share some text
-        if len(chunks) >= 2:
-            end_of_first = chunks[0].text[-20:]
-            start_of_second = chunks[1].text[:20]
-            # Some overlap in content should exist
-            first_words = set(end_of_first.lower().split())
-            second_words = set(start_of_second.lower().split())
-            # This is a smoke test — overlap produces some shared tokens
-            assert len(chunks) > 0
+        assert len(chunks) >= 2
+        assert chunks[1].text[:20].strip() in chunks[0].text
 
     def test_zero_overlap_produces_more_chunks_than_with_overlap(self) -> None:
         """Overlap should result in fewer but longer chunks, reducing boundary risk."""
@@ -78,13 +70,12 @@ class TestFC002SemanticDriftLongDocuments:
     """SemanticChunker should not over-split when min_chunk_size is enforced."""
 
     def _drifting_embed(self, sentences: list[str]) -> list[list[float]]:
-        import numpy as np
         embeddings = []
         for i, _ in enumerate(sentences):
             base = [1.0, 0.0]
             drift = [0.0, i / max(len(sentences), 1)]
             vec = [base[j] + drift[j] for j in range(2)]
-            norm = sum(v ** 2 for v in vec) ** 0.5
+            norm = sum(v**2 for v in vec) ** 0.5
             embeddings.append([v / norm for v in vec])
         return embeddings
 
@@ -105,8 +96,12 @@ class TestFC002SemanticDriftLongDocuments:
         sentences = ["Sentence " + str(i) + "." for i in range(8)]
         text = " ".join(sentences)
 
-        aggressive = SemanticChunker(threshold=0.99, min_chunk_size=1, embed_fn=self._drifting_embed)
-        conservative = SemanticChunker(threshold=0.1, min_chunk_size=1, embed_fn=self._drifting_embed)
+        aggressive = SemanticChunker(
+            threshold=0.99, min_chunk_size=1, embed_fn=self._drifting_embed
+        )
+        conservative = SemanticChunker(
+            threshold=0.1, min_chunk_size=1, embed_fn=self._drifting_embed
+        )
 
         chunks_aggressive = aggressive.chunk(text, "doc")
         chunks_conservative = conservative.chunk(text, "doc")
@@ -147,7 +142,11 @@ class TestFC003BM25VocabularyMismatch:
     def test_is_built_guard(self) -> None:
         index = BM25Index()
         assert not index.is_built
-        corpus = [Chunk("doc A", "d", 0, 0, 5), Chunk("doc B", "d", 1, 0, 5), Chunk("doc C", "d", 2, 0, 5)]
+        corpus = [
+            Chunk("doc A", "d", 0, 0, 5),
+            Chunk("doc B", "d", 1, 0, 5),
+            Chunk("doc C", "d", 2, 0, 5),
+        ]
         index.build(corpus)
         assert index.is_built
 
@@ -163,6 +162,7 @@ class TestFC005ContextWindowOverflow:
     def test_chunk_size_within_reasonable_budget(self) -> None:
         """Default FixedChunker chunk_size + top_k should stay within 8k context."""
         import tiktoken
+
         enc = tiktoken.get_encoding("cl100k_base")
 
         chunker = FixedChunker(chunk_size=512, overlap=64)
@@ -176,8 +176,8 @@ class TestFC005ContextWindowOverflow:
 
     def test_token_budget_helper(self) -> None:
         """Demonstrate the token-budget helper pattern from FC-005 fix."""
-        import re
         import tiktoken
+
         enc = tiktoken.get_encoding("cl100k_base")
 
         def build_context(chunks: list[Chunk], max_tokens: int = 2000) -> str:
@@ -208,7 +208,11 @@ class TestFC006EmbeddingModelVersionDrift:
 
     def test_chunk_metadata_can_store_embedding_model(self) -> None:
         """Chunks support arbitrary metadata — use it to store model name."""
-        chunker = FixedChunker(chunk_size=50, overlap=0, metadata={"embedding_model": "text-embedding-3-small"})
+        chunker = FixedChunker(
+            chunk_size=50,
+            overlap=0,
+            metadata={"embedding_model": "text-embedding-3-small"},
+        )
         text = "The Transformer replaced RNNs with self-attention."
         chunks = chunker.chunk(text, "doc")
         for chunk in chunks:

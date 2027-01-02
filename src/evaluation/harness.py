@@ -140,7 +140,7 @@ class RAGASHarness:
         metrics = [faithfulness, answer_relevancy, context_precision, context_recall]
         result = evaluate(dataset, metrics=metrics)
 
-        result_dict = result.to_pandas().mean().to_dict()
+        result_dict = result.to_pandas().mean(numeric_only=True).to_dict()
 
         return EvalReport(
             faithfulness=result_dict.get("faithfulness", 0.0),

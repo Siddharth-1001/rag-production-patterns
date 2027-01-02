@@ -16,7 +16,6 @@ from src.chunking.fixed import FixedChunker
 from src.chunking.recursive import RecursiveChunker
 from src.chunking.semantic import SemanticChunker
 
-
 # ---------------------------------------------------------------------------
 # Fixtures / helpers
 # ---------------------------------------------------------------------------
@@ -162,11 +161,11 @@ class TestRecursiveChunker:
         assert any("Second paragraph" in t for t in texts)
 
     def test_invalid_chunk_size(self) -> None:
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="chunk_size"):
             RecursiveChunker(chunk_size=-1)
 
     def test_invalid_overlap_gte_chunk_size(self) -> None:
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="overlap"):
             RecursiveChunker(chunk_size=100, overlap=100)
 
     def test_chunk_indices_sequential(self) -> None:
@@ -220,13 +219,12 @@ class TestSemanticChunker:
 
     def test_threshold_zero_produces_one_chunk(self) -> None:
         """threshold=0 means never split (every similarity > 0)."""
+
         # All cosine similarities > 0 for same-direction vectors
         def same_embed(sentences: list[str]) -> list[list[float]]:
             return [[1.0, 0.0]] * len(sentences)
 
-        chunker = SemanticChunker(
-            threshold=0.0, min_chunk_size=1, embed_fn=same_embed
-        )
+        chunker = SemanticChunker(threshold=0.0, min_chunk_size=1, embed_fn=same_embed)
         chunks = chunker.chunk(SAMPLE_TEXT, DOC_ID)
         # With threshold=0, no splits should occur
         assert len(chunks) == 1
