@@ -31,6 +31,8 @@ dependencies = [
     "ragas>=0.1.0,<0.2.0",
     "tiktoken>=0.7.0,<1.0.0",
     "numpy>=1.26.0,<3.0.0",
+    # ragas 0.1 keeps numpy below 2, and pyarrow 26 and later need numpy 2
+    "pyarrow>=15.0.0,<26.0.0",
     "datasets>=2.19.0,<4.0.0",
     "python-dotenv>=1.0.0,<2.0.0",
     "tqdm>=4.66.0,<5.0.0",

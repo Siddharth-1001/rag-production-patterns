@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import logging
 from collections import defaultdict
-from typing import Any, Callable
+from collections.abc import Callable
 
 from src.base import Chunk
 from src.retrieval.bm25 import BM25Index
@@ -92,15 +92,13 @@ def _default_rerank_fn(
     try:
         from sentence_transformers import CrossEncoder
     except ImportError as exc:
-        raise ImportError(
-            "sentence-transformers required for re-ranking"
-        ) from exc
+        raise ImportError("sentence-transformers required for re-ranking") from exc
 
     model = CrossEncoder(model_name)
     pairs = [(query, c.text) for c in chunks]
     scores: list[float] = model.predict(pairs).tolist()
 
-    ranked = sorted(zip(chunks, scores), key=lambda x: x[1], reverse=True)
+    ranked = sorted(zip(chunks, scores, strict=True), key=lambda x: x[1], reverse=True)
     return [(chunk, score) for chunk, score in ranked]
 
 
@@ -140,8 +138,9 @@ class HybridRetriever:
         embed_fn: Callable[[str], list[float]],
         top_k_per_retriever: int = 20,
         rerank_top_n: int = 20,
-        rerank_fn: Callable[[str, list[Chunk]], list[tuple[Chunk, float]]]
-        | None = None,
+        rerank_fn: (
+            Callable[[str, list[Chunk]], list[tuple[Chunk, float]]] | None
+        ) = None,
         reranker_model: str = DEFAULT_RERANKER_MODEL,
     ) -> None:
         self.vector_store = vector_store
@@ -154,9 +153,7 @@ class HybridRetriever:
         else:
             self.rerank_fn = lambda q, c: _default_rerank_fn(q, c, reranker_model)
 
-    def retrieve(
-        self, query: str, top_k: int = 5
-    ) -> list[tuple[Chunk, float]]:
+    def retrieve(self, query: str, top_k: int = 5) -> list[tuple[Chunk, float]]:
         """Retrieve the top-*k* chunks most relevant to *query*.
 
         Pipeline: dense → sparse → RRF fusion → cross-encoder re-rank.
@@ -176,9 +173,7 @@ class HybridRetriever:
         dense_chunks = [c for c, _ in dense_results]
 
         # 2. Sparse retrieval
-        sparse_results = self.bm25_index.query(
-            query, top_k=self.top_k_per_retriever
-        )
+        sparse_results = self.bm25_index.query(query, top_k=self.top_k_per_retriever)
         sparse_chunks = [c for c, _ in sparse_results]
 
         # 3. RRF fusion

@@ -55,9 +55,7 @@ class RecursiveChunker(BaseChunker):
         if overlap < 0:
             raise ValueError(f"overlap must be >= 0, got {overlap}")
         if overlap >= chunk_size:
-            raise ValueError(
-                f"overlap ({overlap}) must be < chunk_size ({chunk_size})"
-            )
+            raise ValueError(f"overlap ({overlap}) must be < chunk_size ({chunk_size})")
 
         self.chunk_size = chunk_size
         self.overlap = overlap

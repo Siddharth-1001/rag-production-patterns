@@ -27,7 +27,7 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Any, Callable, Union, overload
+from collections.abc import Callable
 
 from src.base import BaseChunker, Chunk
 from src.chunking.fixed import FixedChunker
@@ -41,7 +41,7 @@ logger = logging.getLogger(__name__)
 # Maximum number of documents per ingest call to prevent abuse
 _MAX_INGEST_BATCH = 10_000
 
-EmbedFn = Callable[[Union[str, list[str]]], Union[list[float], list[list[float]]]]
+EmbedFn = Callable[[str | list[str]], list[float] | list[list[float]]]
 
 
 def _build_embed_fn(
@@ -106,7 +106,8 @@ class RAGPipeline:
         api_key = openai_api_key or os.environ.get("OPENAI_API_KEY", "")
         if not api_key:
             raise ValueError(
-                "OpenAI API key is required. Pass openai_api_key= or set OPENAI_API_KEY."
+                "OpenAI API key is required. "
+                "Pass openai_api_key= or set OPENAI_API_KEY."
             )
 
         self.chunker: BaseChunker = chunker or FixedChunker()
@@ -140,10 +141,14 @@ class RAGPipeline:
             new_chunks.extend(self.chunker.chunk(text, doc_id))
 
         if not new_chunks:
-            logger.info("No chunks produced from %d documents — skipping indexing.", len(texts))
+            logger.info(
+                "No chunks produced from %d documents — skipping indexing.", len(texts)
+            )
             return
 
-        logger.info("Embedding %d chunks from %d documents...", len(new_chunks), len(texts))
+        logger.info(
+            "Embedding %d chunks from %d documents...", len(new_chunks), len(texts)
+        )
 
         # Embed in one batched API call
         chunk_texts = [c.text for c in new_chunks]
@@ -165,13 +170,13 @@ class RAGPipeline:
         logger.info("Indexing complete. Total chunks: %d", len(self._all_chunks))
 
     def ingest_documents(self, documents: list[Document]) -> None:
-        """Chunk, embed, and index a list of :class:`~src.document_loader.Document` objects.
+        """Chunk, embed, and index a list of loaded documents.
 
-        This is the preferred entry point when using :class:`~src.document_loader.DocumentLoader`
-        as Stage 1 of the pipeline.
+        This is the preferred entry point when
+        :class:`~src.document_loader.DocumentLoader` is Stage 1 of the pipeline.
 
         Args:
-            documents: Documents produced by :class:`~src.document_loader.DocumentLoader`.
+            documents: Documents from :class:`~src.document_loader.DocumentLoader`.
                 Each document's ``doc_id`` is used as the chunk identifier.
         """
         self.ingest({doc.doc_id: doc.text for doc in documents})

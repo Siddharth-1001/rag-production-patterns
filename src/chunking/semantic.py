@@ -15,7 +15,8 @@ from __future__ import annotations
 
 import logging
 import os
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 
@@ -268,9 +269,7 @@ def _group_sentences(
     return [g for g in groups if g]
 
 
-def _enforce_min_size(
-    groups: list[list[str]], min_size: int
-) -> list[list[str]]:
+def _enforce_min_size(groups: list[list[str]], min_size: int) -> list[list[str]]:
     """Merge groups whose joined text is shorter than *min_size* characters.
 
     Small groups are merged with the *next* group, except for the last group

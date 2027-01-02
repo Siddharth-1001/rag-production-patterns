@@ -7,7 +7,8 @@ Supported formats:
 - ``.txt`` — plain text (UTF-8)
 - ``.md`` — Markdown (stripped to plain text)
 - ``.html`` / ``.htm`` — HTML (tag-stripped)
-- ``.pdf`` — PDF text extraction (requires ``pypdf``, install with ``pip install rag-production-patterns[pdf]``)
+- ``.pdf`` — PDF text extraction (requires ``pypdf``, install with
+  ``pip install rag-production-patterns[pdf]``)
 
 Example::
 
@@ -157,9 +158,7 @@ class DocumentLoader:
     # Internal extraction helpers
     # ------------------------------------------------------------------
 
-    def _extract_text(
-        self, path: Path, ext: str
-    ) -> tuple[str, dict[str, Any]]:
+    def _extract_text(self, path: Path, ext: str) -> tuple[str, dict[str, Any]]:
         """Dispatch to the appropriate extractor based on *ext*.
 
         Args:
@@ -281,7 +280,9 @@ def _strip_html(text: str) -> str:
 
     text = html.unescape(text)
     # Remove <script> and <style> blocks
-    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", text, flags=re.DOTALL | re.IGNORECASE)
+    text = re.sub(
+        r"<(script|style)[^>]*>.*?</\1>", "", text, flags=re.DOTALL | re.IGNORECASE
+    )
     # Remove all remaining tags
     text = re.sub(r"<[^>]+>", " ", text)
     # Collapse whitespace
